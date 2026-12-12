@@ -10,8 +10,12 @@
 - `.env.example`: blank key template (committed)
 - `.gitignore`: ignores `.env*` except the example
 
+- Idea: food-truck tracker. Vendor data layer (JS + SQLite via `node:sqlite`) in `src/db/`, with tests and seed data; see README "Data layer".
+
 ## Next
-- Pick a hackathon idea and build it on top of `starter/`.
+- Tavily ingestion: crawl `listCrawlable()` sources, extract stops, write `merchant_schedules` with `source_id` + confidence.
+- Consumer model (users, follows, notification radius).
+- UI.
 
 ## Open questions
-- Project idea not chosen yet.
+- Seed schedules are sample data; replace with real times from Tavily.
