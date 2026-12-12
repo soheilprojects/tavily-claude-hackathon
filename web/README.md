@@ -27,6 +27,14 @@ Then open http://localhost:3000. The server reads `TAVILY_API_KEY` and `ANTHROPI
 
 Stops are only ever added, never removed, so each truck's route history keeps growing.
 
+## Alerts for followed trucks
+
+Follow a truck and save Home or Work (or tap "Use my location"). The browser posts your places and radius to `POST /api/alerts`; the server picks today's stops (Seattle time) of the trucks you follow that are within the radius (`lib/notify.js`). Exact places are used only for that request and are never stored. New matches show as a toast, a count on the bell and, after "Turn on alerts", a browser notification. Each stop alerts once (tracked in `localStorage`). The page checks on load, after you follow, change your profile or radius, and every 5 minutes. Alerts with the site closed need web push or the phone app (not built).
+
+```bash
+npm test   # node:test, covers lib/notify.js
+```
+
 ## Seed from the command line
 
 ```bash
@@ -39,6 +47,7 @@ npm run seed -- --discover                   # Tavily search, then ingest what i
 
 - `server.js`: API routes
 - `lib/ingest.js`: the pipeline above
+- `lib/notify.js`: today's alerts for followed trucks
 - `lib/tavily.js`, `lib/calendar.js`, `lib/claude.js`, `lib/geocode.js`, `lib/store.js`
 - `data/trucks.json`: the truck store (a JSON file for now; the SQLite layer in `src/db` can replace it)
 - `public/`: the site

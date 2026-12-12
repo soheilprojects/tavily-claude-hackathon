@@ -14,6 +14,7 @@ const { discoverTruckSites } = await import("./lib/tavily.js");
 const { geocode } = await import("./lib/geocode.js");
 const { claudeEnabled } = await import("./lib/claude.js");
 const { roadLeg } = await import("./lib/route.js");
+const { todayAlerts } = await import("./lib/notify.js");
 
 const app = express();
 app.use(express.json({ limit: "100kb" }));
@@ -112,6 +113,25 @@ app.post("/api/profile", (req, res) => {
   f.work = round(work);
   db.saveFollows();
   res.json({ ok: true });
+});
+
+// Alerts: followed trucks parking near your places today. Exact places come in
+// with the request and are used only to answer it; they are never stored.
+const PLACE_LABELS = new Set(["Home", "Work", "You"]);
+app.post("/api/alerts", (req, res) => {
+  const { clientId, places, radius } = req.body || {};
+  if (!clientId || typeof clientId !== "string") return res.status(400).json({ error: "Missing clientId" });
+  const f = db.follows[clientId];
+  const followIds = Object.entries(f?.trucks || {}).filter(([, on]) => on).map(([id]) => id);
+  let pts = (Array.isArray(places) ? places : [])
+    .filter((p) => p && PLACE_LABELS.has(p.label) && Number.isFinite(p.lat) && Number.isFinite(p.lon)
+      && Math.abs(p.lat) <= 90 && Math.abs(p.lon) <= 180)
+    .slice(0, 3)
+    .map(({ label, lat, lon }) => ({ label, lat, lon }));
+  if (!Array.isArray(places)) pts = [["Home", f?.home], ["Work", f?.work]].filter(([, p]) => p).map(([label, p]) => ({ label, ...p }));
+  const r = Math.min(5, Math.max(0.25, Number(radius) || 1.5));
+  const alerts = todayAlerts({ trucks: Object.values(db.trucks), followIds, places: pts, radius: r });
+  res.json({ alerts, following: followIds.length, places: pts.length });
 });
 
 const HOODS = [

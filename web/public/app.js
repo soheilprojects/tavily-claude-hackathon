@@ -26,6 +26,8 @@ const state = {
   showAllPast: false,
   follows: store.get("follows", {}),
   profile: store.get("profile", { radius: 1.5 }),
+  alerts: [],        // today's alerts from /api/alerts
+  alertsMeta: null,  // { following, places } from the last check
 };
 
 // ---------- time helpers ----------
@@ -444,7 +446,134 @@ async function toggleFollow(id) {
     method: "POST", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ clientId, truckId: id, on: state.follows[id], home: state.profile.homeLoc, work: state.profile.workLoc }),
   }).catch(() => {});
+  if (state.follows[id] && !alertPlaces().length) {
+    const t = state.trucks.find((x) => x.id === id);
+    toast({ title: `Following ${t?.name || "this truck"}`, body: "Add Home or Work in Profile so we can tell you when it parks nearby.", onClick: () => { location.hash = "profile"; } });
+  }
+  await checkAlerts();
 }
+
+// ---------- alerts ----------
+// The server matches today's stops of trucks you follow against your places.
+// Places go with each request and aren't stored. Each stop alerts once (ftf:notified).
+function alertPlaces() {
+  const p = state.profile;
+  return [["You", state.here], ["Home", p.homeLoc], ["Work", p.workLoc]]
+    .filter(([, l]) => l && Number.isFinite(l.lat))
+    .map(([label, l]) => ({ label, lat: l.lat, lon: l.lon }));
+}
+
+let alertsBusy = null;
+async function checkAlerts() {
+  if (alertsBusy) return alertsBusy;
+  alertsBusy = (async () => {
+    const res = await fetch("/api/alerts", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ clientId, places: alertPlaces(), radius: state.profile.radius || 1.5 }),
+    }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    if (!res) return;
+    state.alerts = res.alerts || [];
+    state.alertsMeta = { following: res.following, places: res.places };
+    const notified = new Set(store.get("notified", []));
+    const fresh = state.alerts.filter((a) => !notified.has(a.id));
+    for (const a of fresh) { announce(a); notified.add(a.id); }
+    store.set("notified", [...notified].slice(-300));
+    renderAlerts(fresh.length > 0);
+    render();
+  })();
+  try { await alertsBusy; } finally { alertsBusy = null; }
+}
+
+const alertWhen = (a) => (a.live ? `Parked now, until ${fmtTime(new Date(a.end))}` : timeRange(a));
+const alertNear = (a) => `${a.near.miles.toFixed(1)} mi from ${a.near.label === "You" ? "you" : a.near.label}`;
+const alertTitle = (a) => `${a.truckName} is ${a.live ? "parked" : "parking"} near ${a.near.label === "You" ? "you" : a.near.label} today`;
+
+function openTruck(id) {
+  location.hash = "map";
+  select(id);
+}
+
+function announce(a) {
+  const body = `${alertNear(a)} · ${alertWhen(a)} · ${a.place}`;
+  if ("Notification" in window && Notification.permission === "granted") {
+    try {
+      const n = new Notification(alertTitle(a), { body, tag: a.id });
+      n.onclick = () => { window.focus(); openTruck(a.truckId); n.close(); };
+    } catch { /* some browsers only allow notifications from a service worker */ }
+  }
+  const t = state.trucks.find((x) => x.id === a.truckId);
+  toast({ title: alertTitle(a), body, truck: t, onClick: () => openTruck(a.truckId) });
+}
+
+function toast({ title, body, truck, onClick, ms = 9000 }) {
+  const el = document.createElement("div");
+  el.className = `toast${truck ? "" : " plain"}`;
+  el.setAttribute("role", "status");
+  el.innerHTML = `${truck ? thumb(decorate(truck), "sm") : ""}<div><div class="strong">${esc(title)}</div><div class="muted-light">${esc(body)}</div></div><button class="x" aria-label="Dismiss">×</button>`;
+  const close = () => el.remove();
+  el.onclick = (e) => { close(); if (!e.target.closest(".x")) onClick?.(); };
+  $("#toasts").append(el);
+  setTimeout(close, ms);
+}
+
+function renderAlerts(ring = false) {
+  const read = new Set(store.get("alertsRead", []));
+  const unread = state.alerts.filter((a) => !read.has(a.id)).length;
+  const bell = $("#bell");
+  bell.classList.toggle("has-alerts", state.alerts.length > 0);
+  bell.setAttribute("aria-label", unread ? `Alerts, ${unread} new` : "Alerts");
+  $("#bell-count").hidden = !unread;
+  $("#bell-count").textContent = unread;
+  if (ring) { bell.classList.remove("ring"); void bell.offsetWidth; bell.classList.add("ring"); }
+  const m = state.alertsMeta;
+  let empty = "";
+  if (m && !m.following) empty = "You aren't following any trucks yet. Open one on the map and tap Follow.";
+  else if (m && !m.places) empty = 'Add Home or Work in <a href="#profile">Profile</a>, or tap "Use my location" on the Following page, so we know what counts as near.';
+  else if (m) empty = "None of the trucks you follow park near you today. We'll check again in a few minutes.";
+  $("#alerts-list").innerHTML = state.alerts.length ? state.alerts.map((a) => {
+    const t = state.trucks.find((x) => x.id === a.truckId);
+    return `<button class="alert-row${read.has(a.id) ? "" : " unread"}" data-alert-truck="${esc(a.truckId)}">
+      ${t ? thumb(decorate(t), "sm") : "<span></span>"}
+      <span><span class="strong">${esc(a.truckName)}</span><br><span class="alert-near">${esc(alertNear(a))}</span><br>${esc(alertWhen(a))} · ${esc(a.place)}</span>
+      <span class="alert-tag${a.live ? " live" : ""}">${a.live ? "Live" : "Today"}</span>
+    </button>`;
+  }).join("") : `<div class="alerts-empty">${empty || "Checking…"}</div>`;
+  renderNotifState();
+}
+
+function renderNotifState() {
+  const has = "Notification" in window;
+  const perm = has ? Notification.permission : "unsupported";
+  const text = { granted: "Browser alerts are on", denied: "Browser alerts are blocked in your browser settings", default: "Browser alerts are off", unsupported: "This browser can't show alerts" }[perm];
+  document.querySelectorAll(".notif-state").forEach((e) => (e.textContent = text));
+  document.querySelectorAll(".notif-enable").forEach((b) => (b.hidden = perm !== "default"));
+}
+
+document.querySelectorAll(".notif-enable").forEach((b) => {
+  b.onclick = async () => {
+    if (!("Notification" in window)) return;
+    const perm = await Notification.requestPermission();
+    renderNotifState();
+    if (perm === "granted") new Notification("Alerts are on", { body: "We'll tell you when a truck you follow parks near you today." });
+  };
+});
+
+function setPopover(open) {
+  $("#alerts-pop").hidden = !open;
+  $("#bell").setAttribute("aria-expanded", open);
+  if (open) {
+    store.set("alertsRead", [...new Set([...store.get("alertsRead", []), ...state.alerts.map((a) => a.id)])].slice(-300));
+    setTimeout(() => renderAlerts(), 1500); // let the unread highlight show briefly, then clear the badge
+  }
+}
+$("#bell").onclick = () => setPopover($("#alerts-pop").hidden);
+$("#alerts-list").onclick = (e) => {
+  const row = e.target.closest("[data-alert-truck]");
+  if (row) { setPopover(false); openTruck(row.dataset.alertTruck); }
+  if (e.target.closest('a[href="#profile"]')) setPopover(false);
+};
+document.addEventListener("click", (e) => { if (!$("#alerts-pop").hidden && !e.target.closest(".bell-wrap")) setPopover(false); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#alerts-pop").hidden) { setPopover(false); $("#bell").focus(); } });
 
 // ---------- following ----------
 function renderFollowing(all) {
@@ -470,6 +599,7 @@ function renderFollowing(all) {
         ${hasPlace ? `<span class="near${near.length ? "" : " far"}">${near.length ? `${near.length} stop${near.length > 1 ? "s" : ""} within ${radius} mi this week` : "Outside your radius"}</span>` : ""}</div>
         <div class="muted" style="font-size:14px;margin-top:4px">${esc((t.cuisines || [])[0] || "Food truck")} · ${esc(t.status)}</div>
         ${spot ? `<div class="muted" style="font-size:14px">${esc(spot.address && spot.address !== spot.place ? `${spot.place}, ${spot.address}` : spot.place)}</div>` : ""}
+        ${state.alerts.filter((a) => a.truckId === t.id).map((a) => `<div class="today-line">Today: ${esc(alertNear(a))}, ${a.live ? "parked now" : fmtTime(new Date(a.start))} at ${esc(a.place)}</div>`).join("")}
         <div style="font-size:13px;margin-top:8px">This week: ${weekStops.length ? weekStops.map((s) => `${DAYS[new Date(s.t0).getDay()]} ${esc(s.place)}`).join(", ") : "no stops posted"}</div>
       </div>
       <div class="row">
@@ -650,9 +780,14 @@ pf.onsubmit = async (e) => {
   const missing = [p.home && !p.homeLoc ? "Home" : "", p.work && !p.workLoc ? "Work" : ""].filter(Boolean);
   msg.textContent = missing.length ? `Saved, but we couldn't find ${missing.join(" and ")} on the map. Try a fuller address.` : "Saved.";
   drawPlaces(); render();
+  checkAlerts();
 };
+let radiusTimer;
 document.querySelectorAll(".radius-input").forEach((inp) => {
-  inp.oninput = () => { state.profile.radius = Number(inp.value); store.set("profile", state.profile); drawPlaces(); render(); };
+  inp.oninput = () => {
+    state.profile.radius = Number(inp.value); store.set("profile", state.profile); drawPlaces(); render();
+    clearTimeout(radiusTimer); radiusTimer = setTimeout(checkAlerts, 600);
+  };
 });
 
 // ---------- filters ----------
@@ -710,7 +845,7 @@ $("#use-location").onclick = () => {
   if (!navigator.geolocation) { btn.textContent = "Location isn't available in this browser"; return; }
   btn.textContent = "Finding you…";
   navigator.geolocation.getCurrentPosition(
-    (pos) => { state.here = { lat: pos.coords.latitude, lon: pos.coords.longitude }; btn.textContent = "Using your current location"; render(); },
+    (pos) => { state.here = { lat: pos.coords.latitude, lon: pos.coords.longitude }; btn.textContent = "Using your current location"; render(); checkAlerts(); },
     () => { btn.textContent = "Couldn't get your location"; },
     { timeout: 10000 });
 };
@@ -719,5 +854,8 @@ renderChips();
 drawPlaces();
 route();
 loadStatus();
+renderAlerts();
 await loadTrucks();
+await checkAlerts();
 setInterval(render, 60_000); // keep "open now" honest
+setInterval(checkAlerts, 5 * 60_000); // pick up stops that come into range during the day

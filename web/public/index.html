@@ -23,6 +23,25 @@
   </nav>
   <div class="spacer"></div>
   <span id="api-status" class="api-status"></span>
+  <div class="bell-wrap">
+    <button id="bell" class="bell" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="alerts-pop" aria-label="Alerts">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0"/></svg>
+      <span id="bell-count" class="bell-count" hidden>0</span>
+    </button>
+    <div id="alerts-pop" class="alerts-pop" role="dialog" aria-label="Near you today" hidden>
+      <div class="pop-head">
+        <div>
+          <div class="pop-title">Near you today</div>
+          <div class="muted small">Trucks you follow that park within <span class="radius-text">1.5</span> mi of Home, Work or you.</div>
+        </div>
+      </div>
+      <div id="alerts-list" class="alerts-list"></div>
+      <div class="pop-foot">
+        <span class="notif-state muted small"></span>
+        <button type="button" class="btn-link notif-enable">Turn on alerts</button>
+      </div>
+    </div>
+  </div>
   <a class="btn-dark" href="#owners" data-tab="owners">For truck owners</a>
 </header>
 
@@ -84,7 +103,11 @@
     <div class="card dark">
       <div class="eyebrow">Trucks near you</div>
       <div id="nearby-now" class="near-grid"></div>
-      <div class="muted-light small">Push alerts and Live Activity need the phone app. This web demo shows them here instead.</div>
+      <div class="row between notif-row">
+        <span class="notif-state muted-light small"></span>
+        <button type="button" class="btn-light notif-enable">Turn on alerts</button>
+      </div>
+      <div class="muted-light small">We check every few minutes while this site is open and alert you once per stop. Alerts with the site closed need the phone app.</div>
     </div>
   </aside>
 </main>
@@ -145,6 +168,8 @@
     <div id="dashboard" class="stack"></div>
   </aside>
 </main>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="/app.js" type="module"></script>
