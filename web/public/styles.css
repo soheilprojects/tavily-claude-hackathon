@@ -182,3 +182,10 @@ input:not([type=checkbox]):not([type=range]), select { min-height: 44px; border:
   .grid-2 { grid-template-columns: 1fr; }
   .api-status { display: none; }
 }
+
+/* Overrides for the global form styles inside the search box and map chips */
+label.search { flex-direction: row; font-weight: 400; }
+.search input[type="search"] { border: 0; min-height: 40px; padding: 0; font-size: 14px; background: transparent; }
+label.chip-select-wrap { flex-direction: row; gap: 6px; font-size: 13px; }
+.filter-bar select { border: 0; min-height: 0; padding: 0 4px 0 0; font-size: 13px; font-weight: 600; background: transparent; }
+.filter-bar .chip.chip-select { padding: 0 14px; }

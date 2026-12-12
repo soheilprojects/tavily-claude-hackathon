@@ -84,3 +84,42 @@ function tidyPlace(s) {
   }
   return t;
 }
+
+/**
+ * Many site builders (Squarespace, Wix, WordPress event plugins) list events
+ * with an "Add to Google Calendar" link that carries the title, times and
+ * address in its query string. Those links are structured data we can read
+ * straight from the page HTML.
+ */
+export function parseCalendarTemplateLinks(html, sourceUrl) {
+  const text = String(html || "").replace(/&amp;/g, "&").replace(/\\u0026/g, "&");
+  const seen = new Set();
+  const stops = [];
+  for (const m of text.matchAll(/https?:\/\/(?:www\.)?google\.com\/calendar\/(?:render|event)\?[^"'<>\s]+/gi)) {
+    let u;
+    try { u = new URL(m[0]); } catch { continue; }
+    if (u.searchParams.get("action") !== "TEMPLATE") continue;
+    const dates = u.searchParams.get("dates") || "";
+    const [a, b] = dates.split("/");
+    const start = parseIcsDate(a);
+    if (!start) continue;
+    const end = parseIcsDate(b);
+    const place = tidyPlace((u.searchParams.get("text") || "").replace(/\s+/g, " "));
+    const address = (u.searchParams.get("location") || "").replace(/\s+/g, " ").trim();
+    const key = start.toISOString() + place;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    stops.push({ start: start.toISOString(), end: end ? end.toISOString() : null, place, address: address || place, source: "Website event list", sourceUrl });
+  }
+  return stops;
+}
+
+// 20261212T190000Z, 20261212T110000 (local), or 20261212 (all day)
+function parseIcsDate(s) {
+  const m = String(s || "").match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})?(Z)?)?$/);
+  if (!m) return null;
+  const [, y, mo, d, h = "11", mi = "00", sec = "00", z] = m;
+  const iso = `${y}-${mo}-${d}T${h}:${mi}:${sec}${z ? "Z" : "-08:00"}`;
+  const dt = new Date(iso);
+  return Number.isNaN(dt.getTime()) ? null : dt;
+}

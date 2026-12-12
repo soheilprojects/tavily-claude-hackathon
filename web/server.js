@@ -16,7 +16,7 @@ const { claudeEnabled } = await import("./lib/claude.js");
 
 const app = express();
 app.use(express.json({ limit: "100kb" }));
-app.use(express.static(path.join(here, "public")));
+app.use(express.static(path.join(here, "public"), { setHeaders: (res) => res.setHeader("Cache-Control", "no-cache") }));
 
 app.get("/api/status", (req, res) => {
   res.json({ tavily: Boolean(process.env.TAVILY_API_KEY), claude: claudeEnabled(), trucks: Object.keys(db.trucks).length });

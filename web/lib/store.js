@@ -33,7 +33,7 @@ export const db = {
 };
 
 export function slugify(s) {
-  return String(s || "truck")
+  return String(s || "truck").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .replace(/['’]/g, "")
     .replace(/[^a-z0-9]+/g, "-")

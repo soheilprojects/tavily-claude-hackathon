@@ -1,7 +1,7 @@
 {
   "tats-truck": {
     "id": "tats-truck",
-    "createdAt": "2026-12-12T19:27:06.418Z",
+    "createdAt": "2026-12-12T19:33:14.947Z",
     "stops": {
       "2026-06-16T18:00:00.000Z|skyline tower, 10900 ne 4th st, bellevue, wa 98004, usa": {
         "start": "2026-06-16T18:00:00.000Z",
@@ -1574,8 +1574,11 @@
     },
     "name": "Tat's Truck",
     "website": "https://www.tatsdeli.com/tats-truck",
-    "cuisines": [],
-    "description": "",
+    "cuisines": [
+      "Deli",
+      "Sandwiches"
+    ],
+    "description": "The food truck from Tat's Deli.",
     "vegan": false,
     "glutenFree": false,
     "phone": "206-373-1657",
@@ -1590,7 +1593,7 @@
       "nextdoor": ""
     },
     "submittedBy": "search",
-    "updatedAt": "2026-12-12T19:27:06.419Z",
+    "updatedAt": "2026-12-12T19:34:55.571Z",
     "menu": [
       {
         "item": "Egg & Cheese",
@@ -1665,25 +1668,1096 @@
         "src": "Truck website",
         "field": "profile, contact",
         "url": "https://www.tatsdeli.com/tats-truck",
-        "when": "2026-12-12T19:27:06.262Z"
+        "when": "2026-12-12T19:34:55.418Z"
       },
       {
         "src": "Menu page",
         "field": "menu",
         "url": "https://www.tatsdeli.com/menu",
-        "when": "2026-12-12T19:27:06.418Z"
+        "when": "2026-12-12T19:34:55.570Z"
       },
       {
         "src": "Google Calendar",
         "field": "157 stops",
         "url": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
-        "when": "2026-12-12T19:27:07.103Z"
+        "when": "2026-12-12T19:34:56.162Z"
       },
       {
         "src": "Tavily search",
         "field": "review and social links",
         "url": "https://www.google.com/search?q=Tat's%20Truck%20food%20truck",
-        "when": "2026-12-12T19:27:07.724Z"
+        "when": "2026-12-12T19:34:56.279Z"
+      }
+    ]
+  },
+  "silver-spork-food-truck-seattle": {
+    "id": "silver-spork-food-truck-seattle",
+    "createdAt": "2026-12-12T19:33:16.127Z",
+    "stops": {},
+    "name": "Silver Spork Food Truck - Seattle",
+    "website": "https://silverspork.net/schedule.html",
+    "cuisines": [
+      "Sandwiches",
+      "BBQ"
+    ],
+    "description": "",
+    "vegan": false,
+    "glutenFree": false,
+    "phone": "",
+    "email": "",
+    "orderUrl": "",
+    "socials": {
+      "yelp": "https://m.yelp.com/biz/silver-spork-food-truck-seattle",
+      "instagram": "https://www.instagram.com/silversporkwa",
+      "facebook": "https://www.facebook.com/SilverSporkFT",
+      "foursquare": "",
+      "nextdoor": ""
+    },
+    "submittedBy": "search",
+    "updatedAt": "2026-12-12T19:33:16.127Z",
+    "calendarIds": [],
+    "scheduleImage": "",
+    "sources": [
+      {
+        "src": "Truck website",
+        "field": "profile, contact",
+        "url": "https://silverspork.net/schedule.html",
+        "when": "2026-12-12T19:33:15.831Z"
+      },
+      {
+        "src": "Menu page",
+        "field": "menu",
+        "url": "https://silverspork.net/menu.html",
+        "when": "2026-12-12T19:33:16.126Z"
+      },
+      {
+        "src": "Tavily search",
+        "field": "review and social links",
+        "url": "https://www.google.com/search?q=Silver%20Spork%20Food%20Truck%20-%20Seattle%20food%20truck",
+        "when": "2026-12-12T19:33:17.780Z"
+      }
+    ]
+  },
+  "wood-shop-bbq": {
+    "id": "wood-shop-bbq",
+    "createdAt": "2026-12-12T19:33:18.341Z",
+    "stops": {
+      "2026-05-29T00:00:00.000Z|2001 east union street, seattle, wa, 98122, united states": {
+        "start": "2026-05-29T00:00:00.000Z",
+        "end": "2026-05-29T04:00:00.000Z",
+        "place": "Chuck's Hop Shop (Central District)",
+        "address": "2001 East Union Street, Seattle, WA, 98122, United States",
+        "source": "Website event list",
+        "sourceUrl": "http://www.thewoodshopbbq.com/food-truck-schedule",
+        "lat": 47.6127008,
+        "lon": -122.3057622
+      },
+      "2026-05-27T00:00:00.000Z|656 northwest 85th street, seattle, wa, 98117, united states": {
+        "start": "2026-05-27T00:00:00.000Z",
+        "end": "2026-05-27T04:00:00.000Z",
+        "place": "Chuck's Hop Shop (Greenwood)",
+        "address": "656 Northwest 85th Street, Seattle, WA, 98117, United States",
+        "source": "Website event list",
+        "sourceUrl": "http://www.thewoodshopbbq.com/food-truck-schedule",
+        "lat": 47.6908981,
+        "lon": -122.3657352
+      },
+      "2026-05-22T22:00:00.000Z|826 northwest 49th street, seattle, wa, 98107, united states": {
+        "start": "2026-05-22T22:00:00.000Z",
+        "end": "2026-05-23T03:00:00.000Z",
+        "place": "Bale Breaker &amp; Yonder Cider Taproom",
+        "address": "826 Northwest 49th Street, Seattle, WA, 98107, United States",
+        "source": "Website event list",
+        "sourceUrl": "http://www.thewoodshopbbq.com/food-truck-schedule",
+        "lat": 47.6645983,
+        "lon": -122.3675616
+      },
+      "2026-05-22T00:00:00.000Z|2001 east union street, seattle, wa, 98122, united states": {
+        "start": "2026-05-22T00:00:00.000Z",
+        "end": "2026-05-22T04:00:00.000Z",
+        "place": "Chuck's Hop Shop (Central District)",
+        "address": "2001 East Union Street, Seattle, WA, 98122, United States",
+        "source": "Website event list",
+        "sourceUrl": "http://www.thewoodshopbbq.com/food-truck-schedule",
+        "lat": 47.6127008,
+        "lon": -122.3057622
+      },
+      "2026-05-20T00:00:00.000Z|656 northwest 85th street, seattle, wa, 98117, united states": {
+        "start": "2026-05-20T00:00:00.000Z",
+        "end": "2026-05-20T04:00:00.000Z",
+        "place": "Chuck's Hop Shop (Greenwood)",
+        "address": "656 Northwest 85th Street, Seattle, WA, 98117, United States",
+        "source": "Website event list",
+        "sourceUrl": "http://www.thewoodshopbbq.com/food-truck-schedule",
+        "lat": 47.6908981,
+        "lon": -122.3657352
+      },
+      "2026-05-15T00:00:00.000Z|2001 east union street, seattle, wa, 98122, united states": {
+        "start": "2026-05-15T00:00:00.000Z",
+        "end": "2026-05-15T04:00:00.000Z",
+        "place": "Chuck's Hop Shop (Central District)",
+        "address": "2001 East Union Street, Seattle, WA, 98122, United States",
+        "source": "Website event list",
+        "sourceUrl": "http://www.thewoodshopbbq.com/food-truck-schedule",
+        "lat": 47.6127008,
+        "lon": -122.3057622
+      },
+      "2026-05-13T00:00:00.000Z|656 northwest 85th street, seattle, wa, 98117, united states": {
+        "start": "2026-05-13T00:00:00.000Z",
+        "end": "2026-05-13T04:00:00.000Z",
+        "place": "Chuck's Hop Shop (Greenwood)",
+        "address": "656 Northwest 85th Street, Seattle, WA, 98117, United States",
+        "source": "Website event list",
+        "sourceUrl": "http://www.thewoodshopbbq.com/food-truck-schedule",
+        "lat": 47.6908981,
+        "lon": -122.3657352
+      },
+      "2026-05-10T21:00:00.000Z|13035 lake city way northeast, seattle, wa, 98125, united states": {
+        "start": "2026-05-10T21:00:00.000Z",
+        "end": "2026-05-11T03:00:00.000Z",
+        "place": "Hellbent Brewing",
+        "address": "13035 Lake City Way Northeast, Seattle, WA, 98125, United States",
+        "source": "Website event list",
+        "sourceUrl": "http://www.thewoodshopbbq.com/food-truck-schedule",
+        "lat": 47.7238772,
+        "lon": -122.2931111
+      },
+      "2026-05-08T22:00:00.000Z|826 northwest 49th street, seattle, wa, 98107, united states": {
+        "start": "2026-05-08T22:00:00.000Z",
+        "end": "2026-05-09T03:00:00.000Z",
+        "place": "Bale Breaker & Yonder Cider Taproom",
+        "address": "826 Northwest 49th Street, Seattle, WA, 98107, United States",
+        "source": "Website event list",
+        "sourceUrl": "http://www.thewoodshopbbq.com/food-truck-schedule",
+        "lat": 47.6645983,
+        "lon": -122.3675616
+      },
+      "2026-05-08T00:00:00.000Z|2001 east union street, seattle, wa, 98122, united states": {
+        "start": "2026-05-08T00:00:00.000Z",
+        "end": "2026-05-08T04:00:00.000Z",
+        "place": "Chuck's Hop Shop (Central District)",
+        "address": "2001 East Union Street, Seattle, WA, 98122, United States",
+        "source": "Website event list",
+        "sourceUrl": "http://www.thewoodshopbbq.com/food-truck-schedule",
+        "lat": 47.6127008,
+        "lon": -122.3057622
+      },
+      "2026-05-06T00:00:00.000Z|656 northwest 85th street, seattle, wa, 98117, united states": {
+        "start": "2026-05-06T00:00:00.000Z",
+        "end": "2026-05-06T04:00:00.000Z",
+        "place": "Chuck's Hop Shop (Greenwood)",
+        "address": "656 Northwest 85th Street, Seattle, WA, 98117, United States",
+        "source": "Website event list",
+        "sourceUrl": "http://www.thewoodshopbbq.com/food-truck-schedule",
+        "lat": 47.6908981,
+        "lon": -122.3657352
+      }
+    },
+    "name": "Wood Shop BBQ",
+    "website": "http://www.thewoodshopbbq.com/food-truck-schedule",
+    "cuisines": [
+      "BBQ"
+    ],
+    "description": "",
+    "vegan": false,
+    "glutenFree": false,
+    "phone": "(206) 485-7381",
+    "email": "catering@thewoodshopbbq.com",
+    "orderUrl": "",
+    "socials": {
+      "instagram": "https://www.instagram.com/woodshopbbq/",
+      "facebook": "http://www.facebook.com/2008/",
+      "yelp": "https://www.yelp.com/biz/wood-shop-bbq-seattle",
+      "foursquare": "",
+      "nextdoor": ""
+    },
+    "submittedBy": "search",
+    "updatedAt": "2026-12-12T19:33:18.345Z",
+    "calendarIds": [],
+    "scheduleImage": "",
+    "sources": [
+      {
+        "src": "Truck website",
+        "field": "profile, contact",
+        "url": "http://www.thewoodshopbbq.com/food-truck-schedule",
+        "when": "2026-12-12T19:33:18.340Z"
+      },
+      {
+        "src": "Website event list",
+        "field": "11 stops",
+        "url": "http://www.thewoodshopbbq.com/food-truck-schedule",
+        "when": "2026-12-12T19:33:18.359Z"
+      },
+      {
+        "src": "Tavily search",
+        "field": "review and social links",
+        "url": "https://www.google.com/search?q=Wood%20Shop%20BBQ%20food%20truck",
+        "when": "2026-12-12T19:33:18.469Z"
+      }
+    ]
+  },
+  "where-ya-at-matt": {
+    "id": "where-ya-at-matt",
+    "createdAt": "2026-12-12T19:33:22.474Z",
+    "stops": {
+      "2026-12-12T19:00:00.000Z|mule equipment exhibition and toy drive": {
+        "start": "2026-12-12T19:00:00.000Z",
+        "end": "2026-12-12T22:00:00.000Z",
+        "place": "Mule Equipment Exhibition and Toy Drive",
+        "address": "Mule Equipment Exhibition and Toy Drive",
+        "source": "Website event list",
+        "sourceUrl": "https://www.whereyaatmatt.com/truckschedule"
+      },
+      "2026-12-14T01:00:00.000Z|520 northeast 165th street, shoreline, wa, 98155, united states": {
+        "start": "2026-12-14T01:00:00.000Z",
+        "end": "2026-12-14T04:00:00.000Z",
+        "place": "Ridgcrest Public House",
+        "address": "520 Northeast 165th Street, Shoreline, WA, 98155, United States",
+        "source": "Website event list",
+        "sourceUrl": "https://www.whereyaatmatt.com/truckschedule",
+        "lat": 47.7487552,
+        "lon": -122.323021
+      },
+      "2026-12-12T01:00:00.000Z|2001 east union street, seattle, wa, 98122, united states": {
+        "start": "2026-12-12T01:00:00.000Z",
+        "end": "2026-12-12T04:00:00.000Z",
+        "place": "Chuck's Hop Shop - Central District",
+        "address": "2001 East Union Street, Seattle, WA, 98122, United States",
+        "source": "Website event list",
+        "sourceUrl": "https://www.whereyaatmatt.com/truckschedule",
+        "lat": 47.6127008,
+        "lon": -122.3057622
+      },
+      "2026-12-11T19:00:00.000Z|401 pine street, seattle, wa, 98101, united states": {
+        "start": "2026-12-11T19:00:00.000Z",
+        "end": "2026-12-11T22:00:00.000Z",
+        "place": "Lunch at Westlake Park",
+        "address": "401 Pine Street, Seattle, WA, 98101, United States",
+        "source": "Website event list",
+        "sourceUrl": "https://www.whereyaatmatt.com/truckschedule",
+        "lat": 47.6110106,
+        "lon": -122.3369209
+      },
+      "2026-12-11T01:00:00.000Z|13035 lake city way northeast, seattle, washington, 98125, united states": {
+        "start": "2026-12-11T01:00:00.000Z",
+        "end": "2026-12-11T04:00:00.000Z",
+        "place": "Hellbent Brewing",
+        "address": "13035 Lake City Way Northeast, Seattle, Washington, 98125, United States",
+        "source": "Website event list",
+        "sourceUrl": "https://www.whereyaatmatt.com/truckschedule",
+        "lat": 47.7238772,
+        "lon": -122.2931111
+      },
+      "2026-12-10T01:00:00.000Z|22811 100th avenue west, edmonds, wa, 98020, united states": {
+        "start": "2026-12-10T01:00:00.000Z",
+        "end": "2026-12-10T04:00:00.000Z",
+        "place": "Edway Taphouse - Edmonds",
+        "address": "22811 100th Avenue West, Edmonds, WA, 98020, United States",
+        "source": "Website event list",
+        "sourceUrl": "https://www.whereyaatmatt.com/truckschedule",
+        "lat": 47.7920427,
+        "lon": -122.3661003
+      },
+      "2026-12-08T01:00:00.000Z|1108 northwest 52nd street, seattle, wa, 98107, united states": {
+        "start": "2026-12-08T01:00:00.000Z",
+        "end": "2026-12-08T04:00:00.000Z",
+        "place": "Stoup Brewing - Ballard",
+        "address": "1108 Northwest 52nd Street, Seattle, WA, 98107, United States",
+        "source": "Website event list",
+        "sourceUrl": "https://www.whereyaatmatt.com/truckschedule",
+        "lat": 47.666659,
+        "lon": -122.3712168
+      },
+      "2026-12-05T01:00:00.000Z|26219 northeast burhen way, duvall, washington, 98019, united states": {
+        "start": "2026-12-05T01:00:00.000Z",
+        "end": "2026-12-05T04:00:00.000Z",
+        "place": "Light Up Duvall Holiday Market",
+        "address": "26219 Northeast Burhen Way, Duvall, Washington, 98019, United States",
+        "source": "Website event list",
+        "sourceUrl": "https://www.whereyaatmatt.com/truckschedule",
+        "lat": 47.7423219,
+        "lon": -121.9856782
+      },
+      "2026-12-05T01:00:00.000Z|2001 east union street, seattle, wa, 98122, united states": {
+        "start": "2026-12-05T01:00:00.000Z",
+        "end": "2026-12-05T04:00:00.000Z",
+        "place": "Chuck's Hop Shop - Central District",
+        "address": "2001 East Union Street, Seattle, WA, 98122, United States",
+        "source": "Website event list",
+        "sourceUrl": "https://www.whereyaatmatt.com/truckschedule",
+        "lat": 47.6127008,
+        "lon": -122.3057622
+      },
+      "2026-12-04T19:00:00.000Z|401 pine street, seattle, wa, 98101, united states": {
+        "start": "2026-12-04T19:00:00.000Z",
+        "end": "2026-12-04T22:00:00.000Z",
+        "place": "Lunch at Westlake Park",
+        "address": "401 Pine Street, Seattle, WA, 98101, United States",
+        "source": "Website event list",
+        "sourceUrl": "https://www.whereyaatmatt.com/truckschedule",
+        "lat": 47.6110106,
+        "lon": -122.3369209
+      },
+      "2026-12-03T01:00:00.000Z|5408 26th avenue northeast, seattle, wa, 98105, united states": {
+        "start": "2026-12-03T01:00:00.000Z",
+        "end": "2026-12-03T04:00:00.000Z",
+        "place": "Ravenna Brewing",
+        "address": "5408 26th Avenue Northeast, Seattle, WA, 98105, United States",
+        "source": "Website event list",
+        "sourceUrl": "https://www.whereyaatmatt.com/truckschedule",
+        "lat": 47.6683287,
+        "lon": -122.2991673
+      },
+      "2026-12-03T00:30:00.000Z|postdoc brewing - kenmore": {
+        "start": "2026-12-03T00:30:00.000Z",
+        "end": "2026-12-04T04:00:00.000Z",
+        "place": "Postdoc Brewing - Kenmore",
+        "address": "Postdoc Brewing - Kenmore",
+        "source": "Website event list",
+        "sourceUrl": "https://www.whereyaatmatt.com/truckschedule"
+      },
+      "2026-12-02T00:00:00.000Z|35214 southeast center street, snoqualmie, wa, 98065, united states": {
+        "start": "2026-12-02T00:00:00.000Z",
+        "end": "2026-12-02T04:00:00.000Z",
+        "place": "No Boat Brewing - Snoqualmie",
+        "address": "35214 Southeast Center Street, Snoqualmie, WA, 98065, United States",
+        "source": "Website event list",
+        "sourceUrl": "https://www.whereyaatmatt.com/truckschedule",
+        "lat": 47.5282412,
+        "lon": -121.8703394
+      },
+      "2026-11-30T01:00:00.000Z|520 northeast 165th street, shoreline, wa, 98155, united states": {
+        "start": "2026-11-30T01:00:00.000Z",
+        "end": "2026-11-30T04:00:00.000Z",
+        "place": "Ridgcrest Public House",
+        "address": "520 Northeast 165th Street, Shoreline, WA, 98155, United States",
+        "source": "Website event list",
+        "sourceUrl": "https://www.whereyaatmatt.com/truckschedule",
+        "lat": 47.7487552,
+        "lon": -122.323021
+      },
+      "2026-11-29T16:30:00.000Z|seattle marathon - pier 66 bell harbor": {
+        "start": "2026-11-29T16:30:00.000Z",
+        "end": "2026-11-29T23:00:00.000Z",
+        "place": "Seattle Marathon - Pier 66 Bell Harbor",
+        "address": "Seattle Marathon - Pier 66 Bell Harbor",
+        "source": "Website event list",
+        "sourceUrl": "https://www.whereyaatmatt.com/truckschedule"
+      },
+      "2026-11-28T19:00:00.000Z|“pup” up market - sodo": {
+        "start": "2026-11-28T19:00:00.000Z",
+        "end": "2026-11-29T03:00:00.000Z",
+        "place": "“Pup” Up Market - SODO",
+        "address": "“Pup” Up Market - SODO",
+        "source": "Website event list",
+        "sourceUrl": "https://www.whereyaatmatt.com/truckschedule"
+      },
+      "2026-11-26T01:00:00.000Z|22811 100th avenue west, edmonds, wa, 98020, united states": {
+        "start": "2026-11-26T01:00:00.000Z",
+        "end": "2026-11-26T04:00:00.000Z",
+        "place": "Edway Taphouse - Edmonds",
+        "address": "22811 100th Avenue West, Edmonds, WA, 98020, United States",
+        "source": "Website event list",
+        "sourceUrl": "https://www.whereyaatmatt.com/truckschedule",
+        "lat": 47.7920427,
+        "lon": -122.3661003
+      },
+      "2026-11-25T01:00:00.000Z|112 west north bend way, north bend, wa, 98045, united states": {
+        "start": "2026-11-25T01:00:00.000Z",
+        "end": "2026-11-25T04:00:00.000Z",
+        "place": "Volition Brewing - North Bend",
+        "address": "112 West North Bend Way, North Bend, WA, 98045, United States",
+        "source": "Website event list",
+        "sourceUrl": "https://www.whereyaatmatt.com/truckschedule",
+        "lat": 47.4953089,
+        "lon": -121.7860576
+      },
+      "2026-11-24T01:00:00.000Z|1108 northwest 52nd street, seattle, wa, 98107, united states": {
+        "start": "2026-11-24T01:00:00.000Z",
+        "end": "2026-11-24T04:00:00.000Z",
+        "place": "Stoup Brewing - Ballard",
+        "address": "1108 Northwest 52nd Street, Seattle, WA, 98107, United States",
+        "source": "Website event list",
+        "sourceUrl": "https://www.whereyaatmatt.com/truckschedule",
+        "lat": 47.666659,
+        "lon": -122.3712168
+      },
+      "2026-11-21T01:00:00.000Z|chuck's hop shop - greenwood": {
+        "start": "2026-11-21T01:00:00.000Z",
+        "end": "2026-11-21T04:00:00.000Z",
+        "place": "Chuck's Hop Shop - Greenwood",
+        "address": "Chuck's Hop Shop - Greenwood",
+        "source": "Website event list",
+        "sourceUrl": "https://www.whereyaatmatt.com/truckschedule",
+        "lat": 47.6908981,
+        "lon": -122.3657352
+      },
+      "2026-11-20T19:00:00.000Z|401 pine street, seattle, wa, 98101, united states": {
+        "start": "2026-11-20T19:00:00.000Z",
+        "end": "2026-11-20T22:00:00.000Z",
+        "place": "Lunch at Westlake Park",
+        "address": "401 Pine Street, Seattle, WA, 98101, United States",
+        "source": "Website event list",
+        "sourceUrl": "https://www.whereyaatmatt.com/truckschedule",
+        "lat": 47.6110106,
+        "lon": -122.3369209
+      },
+      "2026-11-19T01:00:00.000Z|5408 26th avenue northeast, seattle, wa, 98105, united states": {
+        "start": "2026-11-19T01:00:00.000Z",
+        "end": "2026-11-19T04:00:00.000Z",
+        "place": "Ravenna Brewing",
+        "address": "5408 26th Avenue Northeast, Seattle, WA, 98105, United States",
+        "source": "Website event list",
+        "sourceUrl": "https://www.whereyaatmatt.com/truckschedule",
+        "lat": 47.6683287,
+        "lon": -122.2991673
+      },
+      "2026-11-14T01:00:00.000Z|chuck's hop shop - greenwood": {
+        "start": "2026-11-14T01:00:00.000Z",
+        "end": "2026-11-14T04:00:00.000Z",
+        "place": "Chuck's Hop Shop - Greenwood",
+        "address": "Chuck's Hop Shop - Greenwood",
+        "source": "Website event list",
+        "sourceUrl": "https://www.whereyaatmatt.com/truckschedule",
+        "lat": 47.6908981,
+        "lon": -122.3657352
+      },
+      "2026-11-13T19:00:00.000Z|401 pine street, seattle, wa, 98101, united states": {
+        "start": "2026-11-13T19:00:00.000Z",
+        "end": "2026-11-13T22:00:00.000Z",
+        "place": "Lunch at Westlake Park",
+        "address": "401 Pine Street, Seattle, WA, 98101, United States",
+        "source": "Website event list",
+        "sourceUrl": "https://www.whereyaatmatt.com/truckschedule",
+        "lat": 47.6110106,
+        "lon": -122.3369209
+      },
+      "2026-11-13T01:00:00.000Z|13035 lake city way northeast, seattle, washington, 98125, united states": {
+        "start": "2026-11-13T01:00:00.000Z",
+        "end": "2026-11-13T04:00:00.000Z",
+        "place": "Hellbent Brewing",
+        "address": "13035 Lake City Way Northeast, Seattle, Washington, 98125, United States",
+        "source": "Website event list",
+        "sourceUrl": "https://www.whereyaatmatt.com/truckschedule",
+        "lat": 47.7238772,
+        "lon": -122.2931111
+      },
+      "2026-11-12T01:00:00.000Z|22811 100th avenue west, edmonds, wa, 98020, united states": {
+        "start": "2026-11-12T01:00:00.000Z",
+        "end": "2026-11-12T04:00:00.000Z",
+        "place": "Edway Taphouse - Edmonds",
+        "address": "22811 100th Avenue West, Edmonds, WA, 98020, United States",
+        "source": "Website event list",
+        "sourceUrl": "https://www.whereyaatmatt.com/truckschedule",
+        "lat": 47.7920427,
+        "lon": -122.3661003
+      },
+      "2026-11-10T01:00:00.000Z|1108 northwest 52nd street, seattle, wa, 98107, united states": {
+        "start": "2026-11-10T01:00:00.000Z",
+        "end": "2026-11-10T04:00:00.000Z",
+        "place": "Stoup Brewing - Ballard",
+        "address": "1108 Northwest 52nd Street, Seattle, WA, 98107, United States",
+        "source": "Website event list",
+        "sourceUrl": "https://www.whereyaatmatt.com/truckschedule",
+        "lat": 47.666659,
+        "lon": -122.3712168
+      },
+      "2026-11-07T01:00:00.000Z|chuck's hop shop - greenwood": {
+        "start": "2026-11-07T01:00:00.000Z",
+        "end": "2026-11-07T04:00:00.000Z",
+        "place": "Chuck's Hop Shop - Greenwood",
+        "address": "Chuck's Hop Shop - Greenwood",
+        "source": "Website event list",
+        "sourceUrl": "https://www.whereyaatmatt.com/truckschedule",
+        "lat": 47.6908981,
+        "lon": -122.3657352
+      },
+      "2026-11-06T19:00:00.000Z|401 pine street, seattle, wa, 98101, united states": {
+        "start": "2026-11-06T19:00:00.000Z",
+        "end": "2026-11-06T22:00:00.000Z",
+        "place": "Lunch at Westlake Park",
+        "address": "401 Pine Street, Seattle, WA, 98101, United States",
+        "source": "Website event list",
+        "sourceUrl": "https://www.whereyaatmatt.com/truckschedule",
+        "lat": 47.6110106,
+        "lon": -122.3369209
+      },
+      "2026-11-06T00:30:00.000Z|17625 northeast 65th street, redmond, wa, 98052, united states": {
+        "start": "2026-11-06T00:30:00.000Z",
+        "end": "2026-11-06T04:00:00.000Z",
+        "place": "Postdoc Brewing - Redmond",
+        "address": "17625 Northeast 65th Street, Redmond, WA, 98052, United States",
+        "source": "Website event list",
+        "sourceUrl": "https://www.whereyaatmatt.com/truckschedule",
+        "lat": 47.6635829,
+        "lon": -122.1050412
+      },
+      "2026-11-05T01:00:00.000Z|5408 26th avenue northeast, seattle, wa, 98105, united states": {
+        "start": "2026-11-05T01:00:00.000Z",
+        "end": "2026-11-05T04:00:00.000Z",
+        "place": "Ravenna Brewing",
+        "address": "5408 26th Avenue Northeast, Seattle, WA, 98105, United States",
+        "source": "Website event list",
+        "sourceUrl": "https://www.whereyaatmatt.com/truckschedule",
+        "lat": 47.6683287,
+        "lon": -122.2991673
+      },
+      "2026-11-04T00:00:00.000Z|35214 southeast center street, snoqualmie, wa, 98065, united states": {
+        "start": "2026-11-04T00:00:00.000Z",
+        "end": "2026-11-04T04:00:00.000Z",
+        "place": "No Boat Brewing - Snoqualmie",
+        "address": "35214 Southeast Center Street, Snoqualmie, WA, 98065, United States",
+        "source": "Website event list",
+        "sourceUrl": "https://www.whereyaatmatt.com/truckschedule",
+        "lat": 47.5282412,
+        "lon": -121.8703394
+      }
+    },
+    "name": "Where Ya At Matt",
+    "website": "https://www.whereyaatmatt.com/",
+    "cuisines": [
+      "Cajun",
+      "Southern"
+    ],
+    "description": "New Orleans soul food like po' boys and beignets. One of Seattle's original food trucks.",
+    "vegan": false,
+    "glutenFree": false,
+    "phone": "",
+    "email": "",
+    "orderUrl": "",
+    "socials": {
+      "instagram": "https://www.instagram.com/whereyaatmatt/",
+      "facebook": "http://www.facebook.com/2008/",
+      "twitter": "https://twitter.com/WhereYaAtMatt",
+      "tiktok": "https://www.tiktok.com/@whereyaatmatt",
+      "yelp": "",
+      "foursquare": "",
+      "nextdoor": ""
+    },
+    "submittedBy": "search",
+    "updatedAt": "2026-12-12T19:34:34.862Z",
+    "menu": [
+      {
+        "item": "Cup $5 / Bowl",
+        "price": "$8",
+        "section": "",
+        "vegan": false,
+        "glutenFree": false
+      },
+      {
+        "item": "Cup $5 / Bowl",
+        "price": "$8",
+        "section": "",
+        "vegan": false,
+        "glutenFree": false
+      },
+      {
+        "item": "Cup $8 / Bowl",
+        "price": "$11",
+        "section": "",
+        "vegan": false,
+        "glutenFree": false
+      },
+      {
+        "item": "Cup $8 / Bowl",
+        "price": "$11",
+        "section": "",
+        "vegan": false,
+        "glutenFree": false
+      },
+      {
+        "item": "Cup $8 / Bowl",
+        "price": "$11",
+        "section": "",
+        "vegan": false,
+        "glutenFree": false
+      },
+      {
+        "item": "Cup $8 / Bowl",
+        "price": "$11",
+        "section": "",
+        "vegan": false,
+        "glutenFree": false
+      },
+      {
+        "item": "Cup $8 / Bowl",
+        "price": "$11",
+        "section": "",
+        "vegan": false,
+        "glutenFree": false
+      },
+      {
+        "item": "Cup $8 / Bowl",
+        "price": "$11",
+        "section": "",
+        "vegan": false,
+        "glutenFree": false
+      },
+      {
+        "item": "$3 / $3 / $3 /",
+        "price": "$4",
+        "section": "",
+        "vegan": false,
+        "glutenFree": false
+      },
+      {
+        "item": "$3 / $3 / $3 /",
+        "price": "$4",
+        "section": "",
+        "vegan": false,
+        "glutenFree": false
+      },
+      {
+        "item": "Cup $8 / Bowl",
+        "price": "$10",
+        "section": "",
+        "vegan": false,
+        "glutenFree": false
+      },
+      {
+        "item": "Cup $8 / Bowl",
+        "price": "$10",
+        "section": "",
+        "vegan": false,
+        "glutenFree": false
+      },
+      {
+        "item": "Cup $10 / Bowl",
+        "price": "$13",
+        "section": "",
+        "vegan": false,
+        "glutenFree": false
+      },
+      {
+        "item": "Cup $10 / Bowl",
+        "price": "$13",
+        "section": "",
+        "vegan": false,
+        "glutenFree": false
+      },
+      {
+        "item": "Cup $10 / Bowl",
+        "price": "$13",
+        "section": "",
+        "vegan": false,
+        "glutenFree": false
+      },
+      {
+        "item": "Cup $10 / Bowl",
+        "price": "$13",
+        "section": "",
+        "vegan": false,
+        "glutenFree": false
+      },
+      {
+        "item": "Cup $10 / Bowl",
+        "price": "$13",
+        "section": "",
+        "vegan": false,
+        "glutenFree": false
+      },
+      {
+        "item": "Cup $10 / Bowl",
+        "price": "$13",
+        "section": "",
+        "vegan": false,
+        "glutenFree": false
+      },
+      {
+        "item": "$4 / $4 / $4 /",
+        "price": "$4",
+        "section": "",
+        "vegan": false,
+        "glutenFree": false
+      },
+      {
+        "item": "$4 / $4 / $4 /",
+        "price": "$4",
+        "section": "",
+        "vegan": false,
+        "glutenFree": false
+      }
+    ],
+    "calendarIds": [],
+    "scheduleImage": "",
+    "sources": [
+      {
+        "src": "Truck website",
+        "field": "profile, contact",
+        "url": "https://www.whereyaatmatt.com/truckschedule",
+        "when": "2026-12-12T19:33:22.345Z"
+      },
+      {
+        "src": "Menu page",
+        "field": "menu",
+        "url": "https://www.whereyaatmatt.com/menu",
+        "when": "2026-12-12T19:34:34.859Z"
+      },
+      {
+        "src": "Website event list",
+        "field": "32 stops",
+        "url": "https://www.whereyaatmatt.com/truckschedule",
+        "when": "2026-12-12T19:33:22.508Z"
+      },
+      {
+        "src": "Tavily search",
+        "field": "review and social links",
+        "url": "https://www.google.com/search?q=Where%20Ya%20At%20Matt%20food%20truck",
+        "when": "2026-12-12T19:34:34.997Z"
+      },
+      {
+        "src": "Truck website",
+        "field": "profile, contact",
+        "url": "https://www.whereyaatmatt.com/",
+        "when": "2026-12-12T19:34:34.662Z"
+      }
+    ]
+  },
+  "free-vegetarian-food-truck": {
+    "id": "free-vegetarian-food-truck",
+    "createdAt": "2026-12-12T19:33:41.586Z",
+    "stops": {},
+    "name": "Free Vegetarian Food Truck",
+    "website": "https://www.freefoodtruck.com/truck-schedule",
+    "cuisines": [],
+    "description": "",
+    "vegan": false,
+    "glutenFree": false,
+    "phone": "",
+    "email": "",
+    "orderUrl": "",
+    "socials": {
+      "twitter": "https://twitter.com/nwfreefoodtruck",
+      "yelp": "https://www.yelp.com/biz/ike-s-grill-food-truck-discovery-bay",
+      "instagram": "",
+      "facebook": "",
+      "foursquare": "",
+      "nextdoor": ""
+    },
+    "submittedBy": "search",
+    "updatedAt": "2026-12-12T19:33:41.587Z",
+    "calendarIds": [],
+    "scheduleImage": "https://www.freefoodtruck.com/wp-content/uploads/2024/10/schedule20242-copyupw-1024x320.jpg",
+    "sources": [
+      {
+        "src": "Truck website",
+        "field": "profile, contact",
+        "url": "https://www.freefoodtruck.com/truck-schedule",
+        "when": "2026-12-12T19:33:41.585Z"
+      },
+      {
+        "src": "Tavily search",
+        "field": "review and social links",
+        "url": "https://www.google.com/search?q=Free%20Vegetarian%20Food%20Truck%20food%20truck",
+        "when": "2026-12-12T19:33:44.982Z"
+      }
+    ]
+  },
+  "impeckable-chicken": {
+    "id": "impeckable-chicken",
+    "createdAt": "2026-12-12T19:34:35.294Z",
+    "stops": {},
+    "name": "Impeckable Chicken",
+    "website": "https://www.impeckablechicken.com/",
+    "cuisines": [
+      "Fried Chicken",
+      "American"
+    ],
+    "description": "Fried chicken sandwiches. Several trucks: South Lake Union, north Seattle breweries and Tacoma.",
+    "vegan": false,
+    "glutenFree": false,
+    "phone": "",
+    "email": "",
+    "orderUrl": "",
+    "socials": {
+      "instagram": "https://www.instagram.com/impeckablechicken",
+      "facebook": "https://www.facebook.com/impeckablechicken",
+      "yelp": "https://www.yelp.com/biz/impeckable-chicken-seattle",
+      "foursquare": "",
+      "nextdoor": ""
+    },
+    "submittedBy": "search",
+    "updatedAt": "2026-12-12T19:34:35.296Z",
+    "calendarIds": [],
+    "scheduleImage": "",
+    "sources": [
+      {
+        "src": "Truck website",
+        "field": "profile, contact",
+        "url": "https://www.impeckablechicken.com/",
+        "when": "2026-12-12T19:34:35.294Z"
+      },
+      {
+        "src": "Tavily search",
+        "field": "review and social links",
+        "url": "https://www.google.com/search?q=Impeckable%20Chicken%20food%20truck",
+        "when": "2026-12-12T19:34:35.943Z"
+      }
+    ]
+  },
+  "marination": {
+    "id": "marination",
+    "createdAt": "2026-12-12T19:34:38.024Z",
+    "stops": {},
+    "name": "Marination",
+    "website": "https://marinationmobile.com/",
+    "cuisines": [
+      "Hawaiian",
+      "Korean"
+    ],
+    "description": "Hawaiian-Korean fusion. Started as a truck in 2009; now mostly restaurant locations.",
+    "vegan": false,
+    "glutenFree": false,
+    "phone": "",
+    "email": "",
+    "orderUrl": "",
+    "socials": {
+      "instagram": "https://instagram.com/marinationsea",
+      "facebook": "http://www.facebook.com/2008/",
+      "yelp": "https://www.yelp.com/biz/marination-columbia-city-seattle-5",
+      "foursquare": "",
+      "nextdoor": ""
+    },
+    "submittedBy": "search",
+    "updatedAt": "2026-12-12T19:34:38.026Z",
+    "calendarIds": [],
+    "scheduleImage": "",
+    "sources": [
+      {
+        "src": "Truck website",
+        "field": "profile, contact",
+        "url": "https://marinationmobile.com/",
+        "when": "2026-12-12T19:34:38.024Z"
+      },
+      {
+        "src": "Tavily search",
+        "field": "review and social links",
+        "url": "https://www.google.com/search?q=Marination%20food%20truck",
+        "when": "2026-12-12T19:34:38.859Z"
+      }
+    ]
+  },
+  "sunny-up": {
+    "id": "sunny-up",
+    "createdAt": "2026-12-12T19:34:44.185Z",
+    "stops": {},
+    "name": "Sunny Up",
+    "website": "https://www.sunnyupseattle.com/",
+    "cuisines": [
+      "Breakfast",
+      "Coffee"
+    ],
+    "description": "Breakfast egg sandwiches and coffee. As of 2026, private events and catering only.",
+    "vegan": false,
+    "glutenFree": false,
+    "phone": "",
+    "email": "",
+    "orderUrl": "",
+    "socials": {
+      "instagram": "http://instagram.com/sunnyupseattle",
+      "facebook": "http://www.facebook.com/2008/",
+      "yelp": "",
+      "foursquare": "",
+      "nextdoor": ""
+    },
+    "submittedBy": "search",
+    "updatedAt": "2026-12-12T19:34:44.186Z",
+    "calendarIds": [],
+    "scheduleImage": "",
+    "sources": [
+      {
+        "src": "Truck website",
+        "field": "profile, contact",
+        "url": "https://www.sunnyupseattle.com/",
+        "when": "2026-12-12T19:34:42.360Z"
+      },
+      {
+        "src": "Tavily search",
+        "field": "review and social links",
+        "url": "https://www.google.com/search?q=Sunny%20Up%20food%20truck",
+        "when": "2026-12-12T19:34:45.322Z"
+      }
+    ]
+  },
+  "just-a-pizza-my-mind": {
+    "id": "just-a-pizza-my-mind",
+    "createdAt": "2026-12-12T19:34:50.712Z",
+    "stops": {},
+    "name": "Just A Pizza My Mind",
+    "website": "https://justapizzamymind.com/",
+    "cuisines": [
+      "Pizza"
+    ],
+    "description": "Award-winning wood-fired pizza based in Milton, with a drive-thru.",
+    "vegan": true,
+    "glutenFree": true,
+    "phone": "(253) 326-0404",
+    "email": "",
+    "orderUrl": "https://justapizzamymind.menufy.com",
+    "socials": {
+      "yelp": "",
+      "instagram": "https://www.instagram.com/just_a_pizza_my_mind",
+      "facebook": "https://www.facebook.com/SeattleFoodTrucks",
+      "foursquare": "",
+      "nextdoor": ""
+    },
+    "submittedBy": "search",
+    "updatedAt": "2026-12-12T19:34:50.713Z",
+    "menu": [
+      {
+        "item": "20% off on orders more than",
+        "price": "$48",
+        "section": "",
+        "vegan": false,
+        "glutenFree": false
+      },
+      {
+        "item": "15% off up to $10 on orders more than",
+        "price": "$20",
+        "section": "",
+        "vegan": false,
+        "glutenFree": false
+      }
+    ],
+    "calendarIds": [],
+    "scheduleImage": "https://static.hungerrush.com/menufy/width=600,fit=crop,format=auto/638957128355805606+1866066.png",
+    "sources": [
+      {
+        "src": "Truck website",
+        "field": "profile, contact",
+        "url": "https://justapizzamymind.com/",
+        "when": "2026-12-12T19:34:50.711Z"
+      },
+      {
+        "src": "Tavily search",
+        "field": "review and social links",
+        "url": "https://www.google.com/search?q=Just%20A%20Pizza%20My%20Mind%20food%20truck",
+        "when": "2026-12-12T19:34:51.412Z"
+      }
+    ]
+  },
+  "nirvana": {
+    "id": "nirvana",
+    "createdAt": "2026-12-12T19:34:51.671Z",
+    "stops": {},
+    "name": "Nirvana",
+    "website": "https://www.nirvanapizzas.com/",
+    "cuisines": [
+      "Pizza",
+      "Sandwiches"
+    ],
+    "description": "Pizza and sandwiches in Ballard.",
+    "vegan": false,
+    "glutenFree": false,
+    "phone": "",
+    "email": "",
+    "orderUrl": "",
+    "socials": {
+      "instagram": "https://www.instagram.com/nirvana.pizzas",
+      "yelp": "https://www.yelp.com/biz/nirvana-seattle",
+      "facebook": "",
+      "foursquare": "",
+      "nextdoor": ""
+    },
+    "submittedBy": "search",
+    "updatedAt": "2026-12-12T19:34:51.675Z",
+    "calendarIds": [],
+    "scheduleImage": "https://static.wixstatic.com/media/2450f9_d71e3d10b6144090b7a785f31f5697f6~mv2.png/v1/fill/w_193,h_188,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/koobideh-menu_edited.png",
+    "sources": [
+      {
+        "src": "Truck website",
+        "field": "profile, contact",
+        "url": "https://www.nirvanapizzas.com/",
+        "when": "2026-12-12T19:34:51.670Z"
+      },
+      {
+        "src": "Tavily search",
+        "field": "review and social links",
+        "url": "https://www.google.com/search?q=Nirvana%20food%20truck",
+        "when": "2026-12-12T19:34:55.156Z"
+      }
+    ]
+  },
+  "anitas-mexican-food": {
+    "id": "anitas-mexican-food",
+    "createdAt": "2026-12-12T19:34:59.199Z",
+    "stops": {},
+    "name": "Anita's Mexican Food",
+    "website": "https://anitasmexifood.com/",
+    "cuisines": [
+      "Mexican"
+    ],
+    "description": "",
+    "vegan": false,
+    "glutenFree": false,
+    "phone": "(206) 364-0144",
+    "email": "anitasmexfoodtruck@gmail.com",
+    "orderUrl": "",
+    "socials": {
+      "instagram": "https://www.instagram.com/explore/",
+      "facebook": "http://www.facebook.com/2008/",
+      "yelp": "https://www.yelp.com/biz/anitas-mexican-food-seattle-3",
+      "foursquare": "",
+      "nextdoor": ""
+    },
+    "submittedBy": "search",
+    "updatedAt": "2026-12-12T19:34:59.201Z",
+    "calendarIds": [],
+    "scheduleImage": "",
+    "sources": [
+      {
+        "src": "Truck website",
+        "field": "profile, contact",
+        "url": "https://anitasmexifood.com/",
+        "when": "2026-12-12T19:34:59.198Z"
+      },
+      {
+        "src": "Tavily search",
+        "field": "review and social links",
+        "url": "https://www.google.com/search?q=Anita's%20Mexican%20Food%20food%20truck",
+        "when": "2026-12-12T19:34:59.894Z"
+      }
+    ]
+  },
+  "el-camion": {
+    "id": "el-camion",
+    "createdAt": "2026-12-12T19:34:36.481Z",
+    "stops": {},
+    "name": "El Camión",
+    "website": "https://www.elcamionseattle.com/",
+    "cuisines": [
+      "Mexican"
+    ],
+    "description": "Mexican street tacos, burritos and tamales.",
+    "vegan": true,
+    "glutenFree": false,
+    "phone": "",
+    "email": "",
+    "orderUrl": "",
+    "socials": {
+      "instagram": "https://www.instagram.com/elcamionseattle/",
+      "facebook": "http://www.facebook.com/2008/",
+      "twitter": "https://x.com/elcamionseattle",
+      "yelp": "https://www.yelp.com/biz/el-camion-seattle-13",
+      "foursquare": "",
+      "nextdoor": ""
+    },
+    "submittedBy": "search",
+    "updatedAt": "2026-12-12T19:34:36.482Z",
+    "calendarIds": [],
+    "scheduleImage": "",
+    "sources": [
+      {
+        "src": "Truck website",
+        "field": "profile, contact",
+        "url": "https://www.elcamionseattle.com/",
+        "when": "2026-12-12T19:34:36.481Z"
+      },
+      {
+        "src": "Tavily search",
+        "field": "review and social links",
+        "url": "https://www.google.com/search?q=El%20Cami%C3%B3n%20food%20truck",
+        "when": "2026-12-12T19:34:37.692Z"
       }
     ]
   }

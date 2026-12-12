@@ -1,7 +1,7 @@
 // The pipeline that turns one truck website into a truck profile:
 //   Tavily extract -> calendar feed -> Claude parsing (+ image reading) -> geocoding
 import { extractPages, findListings } from "./tavily.js";
-import { findCalendarIds, fetchCalendarStops } from "./calendar.js";
+import { findCalendarIds, fetchCalendarStops, parseCalendarTemplateLinks } from "./calendar.js";
 import { claudeEnabled, extractProfile, readScheduleImage } from "./claude.js";
 import { geocodeStops } from "./geocode.js";
 import { db, slugify, mergeStops } from "./store.js";
@@ -77,17 +77,26 @@ function guessCuisines(text) {
   return CUISINE_WORDS.filter(([, re]) => re.test(head)).map(([n]) => n).slice(0, 2);
 }
 
+const decodeEntities = (t) => String(t).replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n))).replace(/&amp;/g, "&").replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"');
+const GENERIC = /^(home|schedule|truck schedule|food truck schedule|calendar|events?|menu|locations?|where to find us|find us|about|seattle|wa|washington|bellevue|.{0,2})$/i;
+const titleCase = (t) => (t === t.toUpperCase() ? t.toLowerCase().replace(/\b([a-z])/g, (c) => c.toUpperCase()) : t);
+
 function guessName(html, text, url) {
-  // A nav link pointing at this exact page usually carries the truck's name.
+  const cands = [];
+  const og = String(html).match(/<meta[^>]+property=["']og:site_name["'][^>]+content=["']([^"']+)/i);
+  if (og) cands.push(og[1]);
+  const title = String(html).match(/<title[^>]*>([^<]+)<\/title>/i);
+  if (title) cands.push(...decodeEntities(title[1]).split(/\s[|\-–—:]\s/));
+  // A nav link pointing at this exact page often carries the truck's name.
   const esc = url.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const nav = text.match(new RegExp("\\[([^\\]]{2,40})\\]\\(" + esc + "\\)"));
-  if (nav) return nav[1].trim();
-  const og = String(html).match(/<meta[^>]+property=["']og:site_name["'][^>]+content=["']([^"']+)/i);
-  if (og) return og[1].trim();
-  const title = String(html).match(/<title>([^<]+)<\/title>/i);
-  if (title && title[1].trim()) return title[1].split(/[|\-–—]/)[0].trim();
+  if (nav) cands.push(nav[1]);
   const h1 = text.match(/^#\s+(.+)$/m);
-  if (h1) return h1[1].trim();
+  if (h1) cands.push(h1[1]);
+  for (const c of cands) {
+    const t = decodeEntities(c).replace(/\s+/g, " ").trim();
+    if (t && !GENERIC.test(t)) return titleCase(t);
+  }
   return new URL(url).hostname.replace(/^www\./, "").split(".")[0];
 }
 
@@ -115,7 +124,7 @@ function stopFromParsed(s, source, sourceUrl) {
  * Build or refresh a truck from its website. `log` receives progress lines so
  * the intake form can show each step as it happens.
  */
-export async function ingestTruck(url, { log = () => {}, submittedBy = "search" } = {}) {
+export async function ingestTruck(url, { log = () => {}, submittedBy = "search", known = null } = {}) {
   url = new URL(url).href;
   const sources = [];
 
@@ -145,19 +154,20 @@ export async function ingestTruck(url, { log = () => {}, submittedBy = "search" 
     }
   }
 
-  const name = profile?.name || guessName(html, text, url);
+  // `known` is curated info (e.g. the repo's seed list); it wins over guesses.
+  const name = known?.name || profile?.name || guessName(html, text, url);
   const id = slugify(name);
   const truck = db.trucks[id] || { id, createdAt: nowIso(), stops: {} };
   Object.assign(truck, {
     name,
     website: url,
-    cuisines: profile?.cuisines?.length ? profile.cuisines : truck.cuisines?.length ? truck.cuisines : guessCuisines(text),
-    description: profile?.description || truck.description || "",
-    vegan: profile ? profile.hasVeganOptions : truck.vegan ?? /\bvegan\b/i.test(text),
+    cuisines: profile?.cuisines?.length ? profile.cuisines : known?.cuisines?.length ? known.cuisines : truck.cuisines?.length ? truck.cuisines : guessCuisines(text),
+    description: profile?.description || known?.description || truck.description || "",
+    vegan: profile ? profile.hasVeganOptions : known?.vegan || (truck.vegan ?? /\bvegan\b/i.test(text)),
     glutenFree: profile ? profile.hasGlutenFreeOptions : truck.glutenFree ?? /gluten[- ]free|\bgf\b/i.test(text),
     phone: profile?.phone || truck.phone || (text.match(/\(?\d{3}\)?[-.\s]\d{3}[-.\s]\d{4}/) || [""])[0],
     email: profile?.email || truck.email || (text.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}/i) || [""])[0].toLowerCase(),
-    orderUrl: profile?.orderUrl || truck.orderUrl || "",
+    orderUrl: profile?.orderUrl || known?.orderUrl || truck.orderUrl || "",
     socials: { ...(truck.socials || {}), ...Object.fromEntries(Object.entries(findSocials(html, text)).filter(([, v]) => v)) },
     submittedBy: truck.submittedBy || submittedBy,
     updatedAt: nowIso(),
@@ -179,13 +189,19 @@ export async function ingestTruck(url, { log = () => {}, submittedBy = "search" 
       log(`Calendar feed failed: ${e.message}`);
     }
   }
+  const listed = parseCalendarTemplateLinks(html, url);
+  if (listed.length) {
+    log(`Found ${listed.length} events with calendar links on the page`);
+    added += mergeStops(truck, listed);
+    sources.push({ src: "Website event list", field: `${listed.length} stops`, url, when: nowIso() });
+  }
   if (profile?.stops?.length) {
     const stops = profile.stops.map((s) => stopFromParsed(s, "Website text", url)).filter(Boolean);
     added += mergeStops(truck, stops);
   }
   const scheduleImage = profile?.scheduleImageUrl || images.find((u) => /schedul|calendar|menu/i.test(decodeURIComponent(u)));
   truck.scheduleImage = scheduleImage || truck.scheduleImage || "";
-  if (!calendarIds.length && scheduleImage && claudeEnabled()) {
+  if (!calendarIds.length && !listed.length && scheduleImage && claudeEnabled()) {
     log("Reading the schedule image with Claude");
     try {
       const read = await readScheduleImage(scheduleImage, name);

@@ -1,9 +1,10 @@
 // Seed trucks from the command line:
 //   npm run seed                       -> Tat's Truck
 //   npm run seed -- https://a.com ...  -> those sites
+//   npm run seed -- --repo             -> the trucks in the repo's src/db/seed.js list
 //   npm run seed -- --discover         -> Tavily search for Seattle truck sites, then ingest them
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import dotenv from "dotenv";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -12,19 +13,39 @@ dotenv.config({ path: path.join(here, "..", "..", ".env"), quiet: true });
 const { ingestTruck } = await import("../lib/ingest.js");
 const { discoverTruckSites } = await import("../lib/tavily.js");
 
-let urls = process.argv.slice(2).filter((a) => !a.startsWith("--"));
+const jobs = process.argv.slice(2).filter((a) => !a.startsWith("--")).map((url) => ({ url }));
+
+if (process.argv.includes("--repo")) {
+  // Curated list from the data layer. Its schedules are samples, so we only
+  // take names, descriptions and tags, and read real schedules from each site.
+  const { MERCHANTS } = await import(pathToFileURL(path.join(here, "..", "..", "src", "db", "seed.js")).href);
+  for (const m of MERCHANTS) {
+    const site = m.sources.find((s) => s.type === "website")?.url;
+    if (!site) { console.log(`(skipping ${m.name}: no website yet)`); continue; }
+    jobs.push({
+      url: site,
+      known: {
+        name: m.name,
+        description: m.description,
+        cuisines: m.tags.filter((t) => t.type === "cuisine").map((t) => t.name),
+        vegan: m.tags.some((t) => /vegan|vegetarian/i.test(t.name)),
+        orderUrl: m.ordering_url,
+      },
+    });
+  }
+}
 if (process.argv.includes("--discover")) {
   const sites = await discoverTruckSites();
   console.log(`Tavily found ${sites.length} candidate sites:`);
   for (const s of sites) console.log(`  ${s.url}  (${s.title})`);
-  urls = urls.concat(sites.map((s) => s.url));
+  jobs.push(...sites.map((s) => ({ url: s.url })));
 }
-if (!urls.length) urls = ["https://www.tatsdeli.com/tats-truck"];
+if (!jobs.length) jobs.push({ url: "https://www.tatsdeli.com/tats-truck" });
 
-for (const url of urls) {
+for (const { url, known } of jobs) {
   console.log(`\n== ${url}`);
   try {
-    const t = await ingestTruck(url, { log: (m) => console.log("  " + m) });
+    const t = await ingestTruck(url, { log: (m) => console.log("  " + m), known });
     console.log(`  -> ${t.name}: ${Object.keys(t.stops).length} stops, ${(t.menu || []).length} menu items`);
   } catch (e) {
     console.log(`  !! ${e.message}`);
