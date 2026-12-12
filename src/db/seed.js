@@ -8,6 +8,8 @@
 import { rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_DB_PATH, openDb, tx } from './client.js';
+import { addPlace, createConsumer, followMerchant, getConsumer } from './consumers.js';
+import { refreshUpdates } from './updates.js';
 import { upsertLocation } from './locations.js';
 import { createMerchant, getMerchant } from './merchants.js';
 import { addRecurringSchedule, expandRecurring } from './schedules.js';
@@ -178,6 +180,27 @@ for (const [name, url] of DOC_TRUCKS) {
 
 export const DIRECTORIES = ['https://www.seattlefoodtrucks.org', 'https://www.seattlefoodtruck.com'];
 
+// Demo consumer: lives in Fremont, works in South Lake Union.
+export const DEMO_CONSUMER = {
+  display_name: 'Demo Consumer',
+  email: 'demo@example.com',
+  places: [
+    { label: 'Home', lat: 47.6510, lng: -122.3505, radius_miles: 2 },
+    { label: 'Work', lat: 47.6230, lng: -122.3380, radius_miles: 1 },
+  ],
+  follows: ['Where Ya At Matt', 'Impeckable Chicken', 'Nirvana', 'El Camión'],
+};
+
+/** Add the demo consumer unless it exists. Returns 1 if added, else 0. */
+function seedDemoConsumer(db) {
+  const { places, follows, ...fields } = DEMO_CONSUMER;
+  if (getConsumer(db, fields.email)) return 0;
+  const c = createConsumer(db, fields);
+  for (const p of places) addPlace(db, c.id, p);
+  for (const name of follows) followMerchant(db, c.id, slugify(name));
+  return 1;
+}
+
 /** Insert seed data. Existing merchants (same slug) are skipped. Returns counts. */
 export function seed(db, { from = new Date(), weeks = 2 } = {}) {
   return tx(db, () => {
@@ -199,7 +222,9 @@ export function seed(db, { from = new Date(), weeks = 2 } = {}) {
     }
     for (const url of DIRECTORIES) addSource(db, { url, type: 'directory' });
     const schedules = expandRecurring(db, { from, weeks });
-    return { merchants, locations: Object.keys(locs).length, schedules };
+    const consumers = seedDemoConsumer(db);
+    const updates = refreshUpdates(db, { now: from });
+    return { merchants, locations: Object.keys(locs).length, schedules, consumers, updates };
   });
 }
 
