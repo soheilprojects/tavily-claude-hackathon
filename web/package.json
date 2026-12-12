@@ -6,7 +6,9 @@
   "scripts": {
     "start": "node server.js",
     "seed": "node scripts/seed.js",
-    "test": "node --test"
+    "test": "node --test",
+    "build:static": "node scripts/build-static.js",
+    "warm:routes": "node scripts/warm-routes.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0",

@@ -471,7 +471,7 @@ async function checkAlerts() {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ clientId, places: alertPlaces(), radius: state.profile.radius || 1.5 }),
     }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-    if (!res) return;
+    if (!res) { state.alerts = []; state.alertsMeta = { offline: true }; renderAlerts(); return; }
     state.alerts = res.alerts || [];
     state.alertsMeta = { following: res.following, places: res.places };
     const notified = new Set(store.get("notified", []));
@@ -527,7 +527,8 @@ function renderAlerts(ring = false) {
   if (ring) { bell.classList.remove("ring"); void bell.offsetWidth; bell.classList.add("ring"); }
   const m = state.alertsMeta;
   let empty = "";
-  if (m && !m.following) empty = "You aren't following any trucks yet. Open one on the map and tap Follow.";
+  if (m?.offline) empty = "Alerts need the live server. This snapshot can't check them; run the app locally (cd web && npm start).";
+  else if (m && !m.following) empty = "You aren't following any trucks yet. Open one on the map and tap Follow.";
   else if (m && !m.places) empty = 'Add Home or Work in <a href="#profile">Profile</a>, or tap "Use my location" on the Following page, so we know what counts as near.';
   else if (m) empty = "None of the trucks you follow park near you today. We'll check again in a few minutes.";
   $("#alerts-list").innerHTML = state.alerts.length ? state.alerts.map((a) => {
@@ -837,7 +838,7 @@ async function loadTrucks() {
 async function loadStatus() {
   const s = await fetch("/api/status").then((r) => r.json()).catch(() => null);
   if (!s) return;
-  $("#api-status").textContent = `Tavily ${s.tavily ? "on" : "off"} · Claude ${s.claude ? "on" : "off (add ANTHROPIC_API_KEY)"}`;
+  $("#api-status").textContent = s.static ? "Snapshot · schedules as of the last build" : `Tavily ${s.tavily ? "on" : "off"} · Claude ${s.claude ? "on" : "off (add ANTHROPIC_API_KEY)"}`;
 }
 
 $("#use-location").onclick = () => {
