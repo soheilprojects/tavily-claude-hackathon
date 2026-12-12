@@ -13,6 +13,7 @@ const { ingestTruck, refreshSchedules } = await import("./lib/ingest.js");
 const { discoverTruckSites } = await import("./lib/tavily.js");
 const { geocode } = await import("./lib/geocode.js");
 const { claudeEnabled } = await import("./lib/claude.js");
+const { roadLeg } = await import("./lib/route.js");
 
 const app = express();
 app.use(express.json({ limit: "100kb" }));
@@ -72,6 +73,15 @@ app.post("/api/discover", async (req, res) => {
   } catch (e) {
     res.status(502).json({ error: e.message });
   }
+});
+
+// Road-following paths for a list of points: one leg per consecutive pair.
+app.post("/api/route", async (req, res) => {
+  const pts = (Array.isArray(req.body?.points) ? req.body.points : [])
+    .filter((p) => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite)).slice(0, 20);
+  const legs = [];
+  for (let i = 1; i < pts.length; i++) legs.push(await roadLeg(pts[i - 1], pts[i]));
+  res.json({ legs });
 });
 
 app.post("/api/geocode", async (req, res) => {

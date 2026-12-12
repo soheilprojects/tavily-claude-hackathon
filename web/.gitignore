@@ -1,3 +1,4 @@
 node_modules/
 data/follows.json
 *.tmp
+data/routecache.json

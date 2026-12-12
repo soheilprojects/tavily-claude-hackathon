@@ -163,14 +163,37 @@ let didFit = false;
 
 let movingMarker = null;
 const moveFrac = (m, now = Date.now()) => Math.max(0, Math.min(1, (now - m.from.t1) / (m.to.t0 - m.from.t1)));
-const lerpStop = (m) => { const f = moveFrac(m); return [m.from.lat + (m.to.lat - m.from.lat) * f, m.from.lon + (m.to.lon - m.from.lon) * f]; };
+// Point a fraction f of the way along a path, measured by distance.
+function along(path, f) {
+  const d = [0];
+  for (let i = 1; i < path.length; i++) d.push(d[i - 1] + Math.hypot(path[i][0] - path[i - 1][0], (path[i][1] - path[i - 1][1]) * 0.67));
+  const goal = f * d[d.length - 1];
+  let i = d.findIndex((x) => x >= goal);
+  if (i <= 0) return path[Math.max(0, i)];
+  const k = (goal - d[i - 1]) / (d[i] - d[i - 1] || 1);
+  return [path[i - 1][0] + (path[i][0] - path[i - 1][0]) * k, path[i - 1][1] + (path[i][1] - path[i - 1][1]) * k];
+}
+const lerpStop = (m, path) => along(path || [[m.from.lat, m.from.lon], [m.to.lat, m.to.lon]], moveFrac(m));
+
+// Road-following route through points (server asks OSRM and caches). Straight segments where routing fails.
+const roadCache = new Map();
+function roadPath(points) {
+  const key = JSON.stringify(points);
+  if (!roadCache.has(key)) {
+    roadCache.set(key, fetch("/api/route", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ points }) })
+      .then((r) => r.json())
+      .then(({ legs }) => points.slice(1).flatMap((b, i) => (legs[i]?.path?.length ? legs[i].path : [points[i], b])))
+      .catch(() => { roadCache.delete(key); return points; }));
+  }
+  return roadCache.get(key);
+}
 // Nudge the truck along every few seconds without redrawing everything.
 function tickMovers() {
   document.querySelectorAll(".stop.moving").forEach((el) => {
     const f = moveFrac({ from: { t1: +el.dataset.from }, to: { t0: +el.dataset.to } });
     el.style.setProperty("--f", f.toFixed(4));
   });
-  if (movingMarker && map.hasLayer(movingMarker)) movingMarker.setLatLng(lerpStop(movingMarker.moving));
+  if (movingMarker && map.hasLayer(movingMarker)) movingMarker.setLatLng(lerpStop(movingMarker.moving, movingMarker.path));
 }
 setInterval(tickMovers, 5000);
 
@@ -187,13 +210,18 @@ function drawMap(list) {
     const pastPts = past.map((s) => [s.lat, s.lon]);
     const nextPts = (sel.cur && sel.cur.lat != null ? [[sel.cur.lat, sel.cur.lon]] : pastPts.slice(-1)).concat(next.map((s) => [s.lat, s.lon]));
     const curPt = sel.cur && sel.cur.lat != null ? [[sel.cur.lat, sel.cur.lon]] : [];
-    L.polyline(pastPts.concat(curPt), { color: "#94A3B8", weight: 4, dashArray: "2 9", lineCap: "round" }).addTo(routeLayer);
-    L.polyline(nextPts, { color: "#C2410C", weight: 5 }).addTo(routeLayer);
+    const pastLine = L.polyline(pastPts.concat(curPt), { color: "#94A3B8", weight: 4, dashArray: "2 9", lineCap: "round", opacity: 0.5 }).addTo(routeLayer);
+    const nextLine = L.polyline(nextPts, { color: "#C2410C", weight: 5, opacity: 0.35, dashArray: "6 8" }).addTo(routeLayer);
+    // Swap the straight placeholders for road routes when they arrive.
+    roadPath(pastPts.concat(curPt)).then((p) => { if (routeLayer.hasLayer(pastLine)) pastLine.setLatLngs(p).setStyle({ opacity: 0.9 }); });
+    roadPath(nextPts).then((p) => { if (routeLayer.hasLayer(nextLine)) nextLine.setLatLngs(p).setStyle({ opacity: 0.9, dashArray: null }); });
     past.forEach((s) => L.marker([s.lat, s.lon], { icon: L.divIcon({ html: '<div class="stop-dot past"></div>' }) }).bindTooltip(`${fmtDate(new Date(s.t0))} · ${esc(s.place)}`).addTo(routeLayer));
     next.forEach((s, i) => L.marker([s.lat, s.lon], { icon: L.divIcon({ html: `<div class="stop-dot">${i + 1}</div>` }) }).bindTooltip(`${fmtDate(new Date(s.t0))} · ${esc(s.place)} · ${timeRange(s)}`).addTo(routeLayer));
     if (sel.moving && sel.moving.from.lat != null && sel.moving.to.lat != null) {
       movingMarker = L.marker(lerpStop(sel.moving), { zIndexOffset: 2000, interactive: false, icon: L.divIcon({ className: "", iconSize: [34, 34], iconAnchor: [17, 17], html: '<div class="map-mover">🚚</div>' }) }).addTo(routeLayer);
       movingMarker.moving = sel.moving;
+      const mm = movingMarker;
+      roadPath([[sel.moving.from.lat, sel.moving.from.lon], [sel.moving.to.lat, sel.moving.to.lon]]).then((p) => { mm.path = p; if (map.hasLayer(mm)) mm.setLatLng(lerpStop(mm.moving, p)); });
     }
     const all = pastPts.concat(nextPts);
     if (all.length) map.fitBounds(L.latLngBounds(all).pad(0.2), { paddingTopLeft: [20, 70] });
