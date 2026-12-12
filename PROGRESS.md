@@ -13,9 +13,10 @@
 - Idea: food-truck tracker. Vendor data layer (JS + SQLite via `node:sqlite`) in `src/db/`, with tests and seed data; see README "Data layer".
 
 ## Next
-- Tavily ingestion: crawl `listCrawlable()` sources, extract stops, write `merchant_schedules` with `source_id` + confidence.
-- Consumer model (users, follows, notification radius).
-- UI.
+See `docs/PRD.md` for phased status. Top gaps: stored schedules (0 stops in `web/data/trucks.json`), pick one store (JSON vs SQLite), push notifications, vendor approval/edit.
+
+- Web app (`web/`): Tavily+Claude ingestion, map UI, follows, profile, intake form, vendor dashboard are built.
+- PRD with phases: `docs/PRD.md`.
 
 ## Open questions
 - Seed schedules are sample data; replace with real times from Tavily.
