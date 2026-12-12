@@ -49,9 +49,11 @@ function milesBetween(a, b) {
 }
 
 // Work out where a truck is now / next from its stops.
+// Calendar placeholders like "Busy" aren't stops.
+const PLACEHOLDER = /^\s*(busy|private|private event|closed|tentative|off|day off|n\/?a|tbd|hold|blocked)\s*$/i;
 function decorate(t) {
   const now = Date.now();
-  const stops = (t.stops || []).map((s) => ({ ...s, t0: Date.parse(s.start), t1: s.end ? Date.parse(s.end) : Date.parse(s.start) + 3 * 3600e3 }));
+  const stops = (t.stops || []).filter((s) => !PLACEHOLDER.test(s.place || "")).map((s) => ({ ...s, t0: Date.parse(s.start), t1: s.end ? Date.parse(s.end) : Date.parse(s.start) + 3 * 3600e3 }));
   const cur = stops.find((s) => s.t0 <= now && now <= s.t1) || null;
   const upcoming = stops.filter((s) => s.t0 > now);
   const past = stops.filter((s) => s.t1 < now);
@@ -316,9 +318,9 @@ function renderDetail(t) {
   const following = Boolean(state.follows[t.id]);
   const target = t.cur || t.next || t.here;
   const dirUrl = target ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(target.address || target.place)}` : "";
-  const pastShown = state.showAllPast ? t.past : t.past.slice(-4);
+  // Only where it is and where it's going; the last stop shows only while driving away from it.
   const timeline = [
-    ...pastShown.map((s) => ({ s, kind: "past", tag: "Visited" })),
+    ...(t.moving ? [{ s: t.moving.from, kind: "past", tag: "Last stop" }] : []),
     ...(t.cur ? [{ s: t.cur, kind: "cur", tag: "Here now" }] : []),
     ...(t.moving ? [{ s: t.moving.to, kind: "moving", tag: "On the move" }] : []),
     ...t.upcoming.slice(0, 8).map((s) => ({ s, kind: "next", tag: "Planned" })),
@@ -386,7 +388,6 @@ function renderDetail(t) {
             <span class="stop-tag">${tag}</span>
           </div>
         </div>`).join("") : '<div class="muted small">No stops found on this truck\'s site yet.</div>'}</div>
-      ${t.past.length > 4 ? `<button class="more-btn" id="past-btn">${state.showAllPast ? "Show fewer past stops" : `Show full history (${t.past.length} past stops)`}</button>` : ""}
     </div>
     ${menu.length ? `
     <div>
@@ -412,7 +413,6 @@ function renderDetail(t) {
   $("#close-detail").onclick = () => { state.sel = null; render(); };
   $("#follow-btn").onclick = () => toggleFollow(t.id);
   $("#route-btn").onclick = () => { state.route = !state.route; render(); };
-  const pb = $("#past-btn"); if (pb) pb.onclick = () => { state.showAllPast = !state.showAllPast; render(); };
   $("#refresh-btn").onclick = async (e) => {
     e.target.textContent = "Refreshing…";
     const r = await fetch(`/api/trucks/${encodeURIComponent(t.id)}/refresh`, { method: "POST" }).then((x) => x.json()).catch(() => ({}));

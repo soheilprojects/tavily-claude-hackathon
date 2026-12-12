@@ -54,6 +54,8 @@ export async function fetchCalendarStops(calendarId, { from, to } = {}) {
     }
     for (const inst of instances) {
       const summary = str(inst.summary ?? ev.summary);
+      // "Busy", "Private" etc. are calendar placeholders, not stops.
+      if (/^\s*(busy|private|private event|closed|tentative|off|day off|n\/?a|tbd|hold|blocked)\s*$/i.test(summary)) continue;
       const location = str(inst.location ?? ev.location);
       if (!inst.start) continue;
       stops.push({
