@@ -4,6 +4,8 @@
   "type": "module",
   "engines": { "node": ">=22.13" },
   "scripts": {
-    "test": "node --disable-warning=ExperimentalWarning --test"
+    "test": "node --disable-warning=ExperimentalWarning --test",
+    "db:seed": "node --disable-warning=ExperimentalWarning src/db/seed.js",
+    "db:reset": "node --disable-warning=ExperimentalWarning src/db/seed.js --reset"
   }
 }
