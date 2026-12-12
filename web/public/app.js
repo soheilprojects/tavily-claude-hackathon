@@ -59,15 +59,20 @@ function decorate(t) {
   const here = cur || next || past[past.length - 1] || null;
   const weekEnd = now + 7 * 864e5;
   const today = new Date();
+  // Between two stops on the same day: estimate it's driving from one to the other.
+  const prev = past[past.length - 1];
+  const moving = !cur && prev && next && sameDay(new Date(prev.t1), new Date(next.t0)) && next.t0 - prev.t1 <= 6 * 3600e3
+    ? { from: prev, to: next } : null;
   let status, open = false;
-  if (cur) { open = true; status = `Open now, until ${fmtTime(new Date(cur.t1))}`; }
+  if (moving) status = `On the move, next stop ${fmtTime(new Date(next.t0))}`;
+  else if (cur) { open = true; status = `Open now, until ${fmtTime(new Date(cur.t1))}`; }
   else if (next && sameDay(new Date(next.t0), today)) status = `Opens ${fmtTime(new Date(next.t0))} today`;
   else if (next) status = `Next stop ${fmtDate(new Date(next.t0))} ${fmtTime(new Date(next.t0))}`;
   else status = "No upcoming stops posted";
   const p = state.profile;
   const loc = here && here.lat != null ? { lat: here.lat, lon: here.lon } : null;
   return {
-    ...t, stopsX: stops, cur, next, here, past, upcoming, open, status, loc,
+    ...t, stopsX: stops, cur, next, here, past, upcoming, open, status, loc, moving,
     today: Boolean(cur) || upcoming.some((s) => sameDay(new Date(s.t0), today)),
     week: Boolean(cur) || upcoming.some((s) => s.t0 < weekEnd),
     weekdays: new Set(upcoming.filter((s) => s.t0 < weekEnd).map((s) => DAYS[new Date(s.t0).getDay()])),
@@ -156,7 +161,21 @@ const routeLayer = L.layerGroup().addTo(map);
 const placeLayer = L.layerGroup().addTo(map);
 let didFit = false;
 
+let movingMarker = null;
+const moveFrac = (m, now = Date.now()) => Math.max(0, Math.min(1, (now - m.from.t1) / (m.to.t0 - m.from.t1)));
+const lerpStop = (m) => { const f = moveFrac(m); return [m.from.lat + (m.to.lat - m.from.lat) * f, m.from.lon + (m.to.lon - m.from.lon) * f]; };
+// Nudge the truck along every few seconds without redrawing everything.
+function tickMovers() {
+  document.querySelectorAll(".stop.moving").forEach((el) => {
+    const f = moveFrac({ from: { t1: +el.dataset.from }, to: { t0: +el.dataset.to } });
+    el.style.setProperty("--f", f.toFixed(4));
+  });
+  if (movingMarker && map.hasLayer(movingMarker)) movingMarker.setLatLng(lerpStop(movingMarker.moving));
+}
+setInterval(tickMovers, 5000);
+
 function drawMap(list) {
+  movingMarker = null;
   pinLayer.clearLayers();
   routeLayer.clearLayers();
   const sel = state.sel && list.find((t) => t.id === state.sel);
@@ -172,6 +191,10 @@ function drawMap(list) {
     L.polyline(nextPts, { color: "#C2410C", weight: 5 }).addTo(routeLayer);
     past.forEach((s) => L.marker([s.lat, s.lon], { icon: L.divIcon({ html: '<div class="stop-dot past"></div>' }) }).bindTooltip(`${fmtDate(new Date(s.t0))} · ${esc(s.place)}`).addTo(routeLayer));
     next.forEach((s, i) => L.marker([s.lat, s.lon], { icon: L.divIcon({ html: `<div class="stop-dot">${i + 1}</div>` }) }).bindTooltip(`${fmtDate(new Date(s.t0))} · ${esc(s.place)} · ${timeRange(s)}`).addTo(routeLayer));
+    if (sel.moving && sel.moving.from.lat != null && sel.moving.to.lat != null) {
+      movingMarker = L.marker(lerpStop(sel.moving), { zIndexOffset: 2000, interactive: false, icon: L.divIcon({ className: "", iconSize: [34, 34], iconAnchor: [17, 17], html: '<div class="map-mover">🚚</div>' }) }).addTo(routeLayer);
+      movingMarker.moving = sel.moving;
+    }
     const all = pastPts.concat(nextPts);
     if (all.length) map.fitBounds(L.latLngBounds(all).pad(0.2), { paddingTopLeft: [20, 70] });
   }
@@ -216,7 +239,7 @@ function render() {
         <span class="row-body">
           <span class="row-top"><span class="row-name">${esc(t.name)}</span>${t.distWork != null ? `<span class="row-dist">${t.distWork.toFixed(1)} mi</span>` : ""}</span>
           <span class="row-sub">${esc((t.cuisines || []).join(", ") || "Food truck")}${t.here ? " · " + esc(t.here.place) : ""}</span>
-          <span class="tags"><span class="status${t.open ? " open" : ""}">${esc(t.status)}</span>${t.vegan ? '<span class="tag">Vegan options</span>' : ""}${t.glutenFree ? '<span class="tag">Gluten free</span>' : ""}</span>
+          <span class="tags"><span class="status${t.open ? " open" : ""}${t.moving ? " moving" : ""}">${t.moving ? "🚚 " : ""}${esc(t.status)}</span>${t.vegan ? '<span class="tag">Vegan options</span>' : ""}${t.glutenFree ? '<span class="tag">Gluten free</span>' : ""}</span>
         </span>
       </button>`).join("")
     : `<div class="empty">${state.trucks.length ? "No trucks match these filters. Try “This week” or clear a dietary filter." : "No trucks yet. Add one under For truck owners."}</div>`;
@@ -269,6 +292,7 @@ function renderDetail(t) {
   const timeline = [
     ...pastShown.map((s) => ({ s, kind: "past", tag: "Visited" })),
     ...(t.cur ? [{ s: t.cur, kind: "cur", tag: "Here now" }] : []),
+    ...(t.moving ? [{ s: t.moving.to, kind: "moving", tag: "On the move" }] : []),
     ...t.upcoming.slice(0, 8).map((s) => ({ s, kind: "next", tag: "Planned" })),
   ];
   const links = [
@@ -319,7 +343,14 @@ function renderDetail(t) {
         <h2>Upcoming stops and route</h2>
         <button class="toggle" id="route-btn" aria-pressed="${state.route}">${state.route ? "Hide on map" : "Show on map"}</button>
       </div>
-      <div class="timeline">${timeline.length ? timeline.map(({ s, kind, tag }) => `
+      <div class="timeline">${timeline.length ? timeline.map(({ s, kind, tag }) => kind === "moving" ? `
+        <div class="stop moving" data-from="${t.moving.from.t1}" data-to="${t.moving.to.t0}">
+          <div class="rail"><div class="rail-done"></div><div class="mover" title="Estimated from the schedule, not live GPS">🚚</div></div>
+          <div class="stop-body">
+            <div style="min-width:0"><div class="stop-title">Driving to ${esc(s.place)}</div><div class="stop-sub">Left ${esc(t.moving.from.place)} at ${fmtTime(new Date(t.moving.from.t1))} · arrives about ${fmtTime(new Date(s.t0))}</div><div class="stop-sub small">Estimated from the posted schedule</div></div>
+            <span class="stop-tag">${tag}</span>
+          </div>
+        </div>` : `
         <div class="stop ${kind}">
           <div class="rail"><div class="node"></div></div>
           <div class="stop-body">
@@ -345,6 +376,7 @@ function renderDetail(t) {
       <button class="more-btn" id="refresh-btn">Refresh schedule now</button>
     </details>`;
 
+  tickMovers();
   for (const [sel, key] of [[".hours", "hoursOpen"], [".sources", "sourcesOpen"]]) {
     const d = el.querySelector(sel);
     if (d) { d.open = Boolean(state[key]); d.addEventListener("toggle", () => (state[key] = d.open)); }
