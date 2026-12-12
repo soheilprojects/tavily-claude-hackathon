@@ -9,7 +9,7 @@ test('seed loads the doc trucks and supports the main searches', () => {
   const db = openDb(':memory:');
   const from = new Date('2026-12-14T08:00:00Z'); // Monday 00:00 Pacific
   const counts = seed(db, { from, weeks: 1 });
-  assert.equal(counts.merchants, 10);
+  assert.equal(counts.merchants, 51);
   assert.ok(counts.schedules > 30);
   assert.equal(seed(db, { from, weeks: 1 }).merchants, 0, 'seeding twice is a no-op');
 
