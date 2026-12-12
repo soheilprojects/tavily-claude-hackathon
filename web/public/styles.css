@@ -253,3 +253,15 @@ details.sources[open] summary { margin-bottom: 8px; }
 .live-bar { height: 5px; border-radius: 3px; background: rgba(255,255,255,.18); margin: 6px 0 4px; overflow: hidden; }
 .live-bar i { display: block; height: 100%; background: #FDBA74; border-radius: 3px; }
 label[for="radius-fav"] { display: block; }
+
+/* On the move: truck slides down the rail between two same-day stops */
+.stop.moving { min-height: 74px; --f: 0; }
+.stop.moving .rail::before { background: repeating-linear-gradient(to bottom, var(--accent) 0 6px, transparent 6px 11px); }
+.stop.moving .rail-done { position: absolute; left: 7px; top: 0; width: 4px; height: calc(var(--f) * 100%); background: #CBD5E1; z-index: 1; transition: height 4.8s linear; }
+.mover { position: absolute; left: -6px; top: calc(var(--f) * (100% - 30px)); width: 30px; height: 30px; border-radius: 50%; background: #fff; border: 2px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 16px; z-index: 2; box-shadow: 0 2px 6px rgba(194,65,12,.3); transition: top 4.8s linear; animation: bob 1.2s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-2px) rotate(-3deg); } }
+.stop.moving .stop-title { color: var(--accent-dark); }
+.stop.moving .stop-tag { color: #fff; background: var(--accent-dark); }
+.map-mover { width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 3px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 18px; box-shadow: 0 2px 8px rgba(20,22,26,.3); animation: bob 1.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .mover, .map-mover { animation: none; } }
+.status.moving { color: var(--accent-dark); background: var(--accent-soft-2); }
