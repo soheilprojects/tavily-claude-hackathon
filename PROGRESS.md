@@ -14,11 +14,13 @@
 - Consumer model: consumers, saved places with radius, follows, and an update feed of followed trucks stopping nearby (`src/db/consumers.js`, `src/db/updates.js`).
 
 ## Next
-- Tavily ingestion: crawl `listCrawlable()` sources, extract stops, write `merchant_schedules` with `source_id` + confidence.
+See `docs/PRD.md` for phased status. Top gaps: stored schedules (0 stops in `web/data/trucks.json`), pick one store (JSON vs SQLite), push notifications, vendor approval/edit.
+
+- Web app (`web/`): Tavily+Claude ingestion, map UI, follows, profile, intake form, vendor dashboard are built.
+- PRD with phases: `docs/PRD.md`.
 - Run `refreshUpdates()` after `expandRecurring()` / ingestion (cron or job).
-- Push delivery of updates (email/SMS/web push); today the feed is pull-only.
+- Push delivery of consumer updates (email/SMS/web push); today the SQLite feed is pull-only.
 - MCP server so agents can follow merchants and pull updates (v2).
-- UI.
 
 ## Open questions
 - Seed schedules are sample data; replace with real times from Tavily.

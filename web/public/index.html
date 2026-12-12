@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food Truck Finder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#map" aria-label="Food Truck Finder home">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#C2410C"></rect><path d="M7 21V12h13v9M20 15h4l3 3v3h-7" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"></path><circle cx="12" cy="23" r="2" fill="#fff"></circle><circle cx="23" cy="23" r="2" fill="#fff"></circle></svg>
+    <span class="brand-name">Food Truck Finder</span>
+    <span class="pill">Seattle</span>
+  </a>
+  <nav class="tabs" aria-label="Main">
+    <a href="#map" data-tab="map">Find trucks</a>
+    <a href="#following" data-tab="following">Following (<span id="follow-count">0</span>)</a>
+    <a href="#profile" data-tab="profile">Profile</a>
+  </nav>
+  <div class="spacer"></div>
+  <span id="api-status" class="api-status"></span>
+  <a class="btn-dark" href="#owners" data-tab="owners">For truck owners</a>
+</header>
+
+<!-- MAP VIEW -->
+<main id="view-map" class="view view-map">
+  <aside class="list-panel" aria-label="Food trucks">
+    <label class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B6170" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      <span class="sr-only">Search trucks</span>
+      <input id="q" type="search" placeholder="Search a truck, cuisine or neighborhood">
+    </label>
+    <div class="list-head">
+      <span id="result-label" class="result-label">Loading trucks…</span>
+      <span id="sort-label" class="muted small"></span>
+    </div>
+    <div id="truck-list" class="truck-list"></div>
+  </aside>
+
+  <section id="detail" class="detail-panel" aria-label="Truck details" hidden></section>
+
+  <section class="map-wrap" aria-label="Map">
+    <div id="map" class="map"></div>
+    <div class="filter-bar" role="toolbar" aria-label="Filters">
+      <div class="chip-group" id="when-chips"></div>
+      <select id="day-select" class="chip chip-select" aria-label="Pick a day" hidden>
+        <option>Mon</option><option>Tue</option><option>Wed</option><option>Thu</option><option>Fri</option><option>Sat</option><option>Sun</option>
+      </select>
+      <span class="divider" aria-hidden="true"></span>
+      <label class="chip chip-select-wrap">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16M6 11V9a6 6 0 0 1 12 0v2M5 11l1.5 8h11l1.5-8" /></svg>
+        <span class="sr-only">Cuisine</span>
+        <select id="cuisine-select"><option value="All">All cuisines</option></select>
+      </label>
+      <button class="chip" id="vegan-chip" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 6-13 14-14-1 8-6 14-14 14zM5 19l7-7" /></svg>Vegan options
+      </button>
+      <button class="chip" id="gf-chip" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V8M12 8c-2-1-3-3-3-5 2 0 3 2 3 5zm0 0c2-1 3-3 3-5-2 0-3 2-3 5zM12 13c-2-1-4-2-4-4 2 0 4 2 4 4zm0 0c2-1 4-2 4-4-2 0-4 2-4 4zM4 4l16 16" /></svg>Gluten free
+      </button>
+    </div>
+  </section>
+</main>
+
+<!-- FOLLOWING VIEW -->
+<main id="view-following" class="view view-page" hidden>
+  <section class="page-main">
+    <h1>Trucks you follow</h1>
+    <p class="muted">We use each truck's posted schedule to tell you when it parks within <strong class="radius-text">1.5</strong> mi of Home or Work.</p>
+    <div id="followed-list" class="stack"></div>
+  </section>
+  <aside class="page-side">
+    <div class="card">
+      <label for="radius-fav" class="strong">Alert radius: <span class="radius-text">1.5</span> mi</label>
+      <input id="radius-fav" class="radius-input" type="range" min="0.25" max="5" step="0.25" value="1.5">
+      <div class="range-ends"><span>0.25 mi</span><span>5 mi</span></div>
+      <div id="radius-map" class="radius-map" role="img" aria-label="Map of your alert radius"></div>
+      <div class="row" style="justify-content:space-between"><span id="radius-center" class="muted small"></span><button type="button" class="btn-link" id="use-location">Use my location</button></div>
+    </div>
+    <div class="card dark">
+      <div class="eyebrow">Trucks near you</div>
+      <div id="nearby-now" class="near-grid"></div>
+      <div class="muted-light small">Push alerts and Live Activity need the phone app. This web demo shows them here instead.</div>
+    </div>
+  </aside>
+</main>
+
+<!-- PROFILE VIEW -->
+<main id="view-profile" class="view view-page narrow" hidden>
+  <div>
+    <h1>Your profile</h1>
+    <p class="muted">Your places decide which trucks count as nearby. They stay in this browser; the server only keeps a rounded neighborhood for trucks you follow.</p>
+  </div>
+  <form id="profile-form" class="card grid-2">
+    <label>Name<input name="name" placeholder="Your name"></label>
+    <label>I am a<select name="kind"><option>Hungry customer</option><option>Office lunch organizer</option><option>Event planner</option><option>Food truck owner</option></select></label>
+    <label>Home address<input name="home" placeholder="e.g. 1500 E Pine St, Seattle"></label>
+    <label>Work address<input name="work" placeholder="e.g. 400 Fairview Ave N, Seattle"></label>
+    <label>Company<input name="company" placeholder="Your company"></label>
+    <div>
+      <label for="radius-prof">Notification radius: <span class="radius-text">1.5</span> mi</label>
+      <input id="radius-prof" class="radius-input" type="range" min="0.25" max="5" step="0.25" value="1.5">
+    </div>
+    <div class="form-actions">
+      <span id="profile-msg" class="muted small" role="status"></span>
+      <button class="btn-primary" type="submit">Save profile</button>
+    </div>
+  </form>
+</main>
+
+<!-- OWNERS VIEW -->
+<main id="view-owners" class="view view-page" hidden>
+  <section class="page-main">
+    <h1>Get your truck on the map</h1>
+    <p class="muted">Paste your website. Tavily reads it, we pick up your Google Calendar schedule if you have one, Claude reads your menu and any schedule images, and every fact links back to where it came from.</p>
+    <form id="intake-form" class="card stack">
+      <label>Your website<input name="url" type="url" required placeholder="https://your-truck.com"></label>
+      <label class="check"><input type="checkbox" name="owner" required><span>I own or manage this truck and agree to have public info from this site shown on Food Truck Finder.</span></label>
+      <div class="row">
+        <button class="btn-primary" type="submit">Add my truck</button>
+      </div>
+    </form>
+    <div id="intake-log" class="card log" hidden></div>
+
+    <div class="card stack">
+      <div class="row between">
+        <div>
+          <h2>Find more Seattle trucks</h2>
+          <p class="muted small">Tavily searches the web for truck websites. Review and add the ones that are real trucks.</p>
+        </div>
+        <button id="discover-btn" class="btn-outline">Search with Tavily</button>
+      </div>
+      <div id="discover-list" class="stack-sm"></div>
+    </div>
+  </section>
+  <aside class="page-side">
+    <div class="card">
+      <label class="strong" for="dash-truck">Dashboard for</label>
+      <select id="dash-truck"></select>
+    </div>
+    <div id="dashboard" class="stack"></div>
+  </aside>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/app.js" type="module"></script>
+</body>
+</html>

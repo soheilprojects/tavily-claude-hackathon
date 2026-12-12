@@ -125,6 +125,59 @@ export const MERCHANTS = [
   },
 ];
 
+// The longer list from the doc: name + website only. No tags, descriptions or
+// schedules yet; Tavily ingestion fills those in from each site.
+// (Anita's Mexican Food is also on this list; it's covered above.)
+export const DOC_TRUCKS = [
+  ['Bai Tong on Wheels', 'https://baitongonwheels.com'],
+  ['Blackstar Kebabs', 'https://blackstarkebab.com'],
+  ['Bumbu Truck', 'https://bumbutruck.com'],
+  ['Burrito Express', 'https://burritoexpress.us'],
+  ['Caravan Crepes', 'https://caravanseattle.com'],
+  ['CheBogz', 'https://chebogz.com'],
+  ['Dump Truck / Plenty of Clouds', 'https://www.plentyofclouds.com/dump-truck'],
+  ['El Chapulin Oaxaqueno', 'https://elchapulinoaxaqueno.com'],
+  ['El Koreano', 'https://elkoreano.com'],
+  ['Falafel Salam', 'https://falafelsalam.com'],
+  ["Fat Zach's Pizza", 'https://fatzachspizza.com/food-truck'],
+  ['Five Hooks Seafood', 'https://fivehooksseafood.com'],
+  ['Good Morning Tacos', 'https://www.goodmorningtacos.co'],
+  ['Hallava Falafel', 'https://hallavastreetfood.com'],
+  ['Hawk Dogs', 'https://hawk-dogs.com'],
+  ["Isidro's", 'https://www.isidros.com'],
+  ['Johnny Slaws BBQ', 'https://johnnyslaws.com'],
+  ['Kathmandu MoMoCha', 'https://kathmandumomocha.com'],
+  ['La Chingona Taqueria', 'https://lachingonataqueria.com'],
+  ['La Cocina de Jalisco', 'https://www.twobusytocook.com/lacocinadejalisco'],
+  ["L'Italiano", 'https://www.wearelitaliano.com'],
+  ['Mustard & Mischief', 'https://mustardnmischief.com'],
+  ['NaanSense', 'https://naansensefoodtruck.com'],
+  ['Outsider BBQ', 'https://outsiderbbq.com/food-truck'],
+  ['Paparepas', 'https://paparepas.com'],
+  ['Sharkbite Ceviche', 'https://sharkbiteceviches.com'],
+  ['Silver Spork', 'https://www.silverspork.net'],
+  ['Southern Taiwan', 'https://yangmamafood.com'],
+  ['Taco Cortes', 'https://tacocortesllc.com'],
+  ['Tacos El Tajin', 'https://www.eltajintacos.com'],
+  ['The Box on Wheels', 'https://theboxonwheels.com'],
+  ['The Roll Pod', 'https://www.therollpod.com'],
+  ["Theo's Gyros", 'https://www.theosgyrosseattle.com'],
+  ['Thai-U-Up', 'https://thaiuup.com'],
+  ['Tolu Modern Fijian Cuisine', 'https://toluseattle.com'],
+  ['Vandalz Taqueria', 'https://www.vandalzseattletaqueria.com'],
+  ['WiseGuy', 'https://wiseguyfoodtruck.com'],
+  ['Xochi', 'https://www.wearexochi.com'],
+  // Instagram-only in the doc; names are guessed from the handles.
+  ['La Costenita Cuisine', 'https://www.instagram.com/lacostenitacuisine/'],
+  ['Swagg N Wagon', 'https://www.instagram.com/swaggnwagon/'],
+  ['Pizza Maniac PNW', 'https://www.instagram.com/pizzamaniacpnw/'],
+];
+
+for (const [name, url] of DOC_TRUCKS) {
+  const type = url.includes('instagram.com') ? 'instagram' : 'website';
+  MERCHANTS.push({ name, home_area: 'Seattle', tags: [], sources: [{ url, type, is_primary: true }], stops: [] });
+}
+
 export const DIRECTORIES = ['https://www.seattlefoodtrucks.org', 'https://www.seattlefoodtruck.com'];
 
 // Demo consumer: lives in Fremont, works in South Lake Union.
