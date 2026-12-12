@@ -16,7 +16,7 @@ if (!clientId) { clientId = crypto.randomUUID(); store.set("clientId", clientId)
 const state = {
   trucks: [],
   q: "",
-  when: "week",
+  when: "any",
   day: DAYS[(new Date().getDay() + 1) % 7],
   cuisine: "All",
   vegan: false,
@@ -93,24 +93,46 @@ function fits(t) {
 }
 
 // ---------- icons ----------
-const CUISINE_ICON = {
-  Sandwiches: '<path d="M3 11l9-6 9 6M4 11h16v3H4zM5 14v4h14v-4"/>',
-  Mexican: '<path d="M3 16a9 9 0 0 1 18 0zM7 12l1 1M12 10v1M16 12l-1 1"/>',
-  Korean: '<path d="M4 11h16a8 8 0 0 1-16 0zM9 4l3 6M15 4l-3 6"/>',
-  Vietnamese: '<path d="M4 11h16a8 8 0 0 1-16 0zM8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/>',
-  Japanese: '<path d="M4 11h16a8 8 0 0 1-16 0zM9 4l3 6M15 4l-3 6"/>',
-  BBQ: '<path d="M5 9h14l-2 6H7zM9 15l-2 5M15 15l2 5M9 6c0-1 1-1 1-3M13 6c0-1 1-1 1-3"/>',
-  Burgers: '<path d="M4 10a8 5 0 0 1 16 0zM4 13h16M5 16h14a2 2 0 0 1-2 3H7a2 2 0 0 1-2-3z"/>',
-  Pizza: '<path d="M12 21L3 6a14 14 0 0 1 18 0zM9 10h.01M14 9h.01M12 14h.01"/>',
-  Desserts: '<path d="M8 11a4 4 0 0 1 8 0M7 11h10l-5 10z"/>',
-  Coffee: '<path d="M5 9h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM16 11h2a2 2 0 0 1 0 4h-2M9 3v3M12 3v3"/>',
-};
-const TRUCK_ICON = '<path d="M3 16V7h11v9M14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>';
-const PALETTE = ["#C2410C", "#0F766E", "#7C3AED", "#B45309", "#1D4ED8", "#BE185D", "#15803D", "#475569"];
-function thumb(t) {
-  const c = PALETTE[[...t.name].reduce((a, ch) => a + ch.charCodeAt(0), 0) % PALETTE.length];
-  const icon = CUISINE_ICON[(t.cuisines || [])[0]] || TRUCK_ICON;
-  return `<span class="thumb" style="background:${c}" aria-hidden="true"><svg viewBox="0 0 24 24">${icon}</svg></span>`;
+// Food-type thumbnails: an emoji for the truck's main food, on a soft tint.
+const FOOD = [
+  [/taco|mexic|taquer|oaxac|jalisco|camion|chapulin|costen|xochi|vandalz/i, "🌮", "#FDE7D3"],
+  [/burrito/i, "🌯", "#FDE7D3"],
+  [/pizza/i, "🍕", "#FDE2DD"],
+  [/bbq|barbecue|smoke|brisket|slaw/i, "🍖", "#F6E3D7"],
+  [/burger|american|swagg/i, "🍔", "#FBE9D0"],
+  [/fried chicken|chicken|peck/i, "🍗", "#FBE9D0"],
+  [/hot ?dog|dogs\b|sausage|mustard/i, "🌭", "#FBE9D0"],
+  [/sandwich|deli\b|sub\b|hoagie|roll/i, "🥪", "#F3EBD9"],
+  [/gyro|kebab|falafel|shawarma|mediterr|greek|theo|hallava|salam/i, "🥙", "#E9F1DD"],
+  [/pho|vietnam|ramen|noodle|taiwan/i, "🍜", "#E8EEF8"],
+  [/thai|curry|indian|naan|bumbu|indonesia/i, "🍛", "#FDEFD3"],
+  [/sushi|japan|poke/i, "🍣", "#E6F1F6"],
+  [/korea|koreano|bulgogi/i, "🍲", "#FCE4E4"],
+  [/hawaii|fiji|tolu|island/i, "🍍", "#FFF3C4"],
+  [/momo|dumpling|nepal|kathmandu/i, "🥟", "#F3EBD9"],
+  [/ceviche|seafood|fish|hooks|shrimp|cajun|creole|nola|orleans/i, "🦐", "#E3F0F4"],
+  [/southern|soul/i, "🍗", "#FBE9D0"],
+  [/crepe|waffle|pancake/i, "🥞", "#FBEBD6"],
+  [/breakfast|egg|morning|sunny/i, "🍳", "#FFF4CF"],
+  [/arepa|venezuel|latin|colomb|papare/i, "🫓", "#F3EBD9"],
+  [/frybread|native/i, "🫓", "#F3EBD9"],
+  [/filipino|chebog|lumpia/i, "🍢", "#FCE4E4"],
+  [/italian|pasta/i, "🍝", "#FDE2DD"],
+  [/dessert|ice cream|donut|sweet/i, "🍦", "#FCE7F3"],
+  [/coffee|espresso/i, "☕", "#EFE6DC"],
+  [/vegan|vegetarian|salad|plant/i, "🥗", "#E4F4E4"],
+];
+function foodOf(t) {
+  // The name is the strongest hint (Hawk Dogs, Five Hooks), then cuisine tags, then the blurb.
+  for (const hay of [t.name, ...(t.cuisines || []), (t.description || "").slice(0, 160)]) {
+    const f = FOOD.find((x) => x[0].test(hay || ""));
+    if (f) return f;
+  }
+  return [null, "🚚", "#ECEEF2"];
+}
+function thumb(t, size = "") {
+  const [, emoji, bg] = foodOf(t);
+  return `<span class="thumb ${size}" style="background:${bg}" aria-hidden="true">${emoji}</span>`;
 }
 function stars(rating) {
   const out = [];
@@ -139,7 +161,6 @@ function drawMap(list) {
   routeLayer.clearLayers();
   const sel = state.sel && list.find((t) => t.id === state.sel);
   const showRoute = sel && state.route;
-  $("#legend-route").hidden = !showRoute;
 
   if (showRoute) {
     const past = sel.past.filter((s) => s.lat != null).slice(-6);
@@ -158,8 +179,10 @@ function drawMap(list) {
   const pins = showRoute ? [sel] : list;
   for (const t of pins) {
     if (!t.loc) continue;
-    const icon = L.divIcon({ html: `<div class="pin${t.id === state.sel ? " sel" : ""}"><i class="dot ${t.open ? "dot-open" : "dot-later"}"></i>${esc(t.name)}</div>` });
-    L.marker([t.loc.lat, t.loc.lon], { icon, zIndexOffset: t.id === state.sel ? 1000 : 0 }).on("click", () => select(t.id)).addTo(pinLayer);
+    const [, emoji, bg] = foodOf(t);
+    const sel = t.id === state.sel;
+    const icon = L.divIcon({ className: "", iconSize: [36, 44], iconAnchor: [18, 44], html: `<div class="food-pin${sel ? " sel" : ""}${t.open ? " open" : ""}"><span style="background:${bg}">${emoji}</span></div>${sel ? `<div class="pin-label">${esc(t.name)}</div>` : ""}` });
+    L.marker([t.loc.lat, t.loc.lon], { icon, zIndexOffset: sel ? 1000 : t.open ? 500 : 0 }).bindTooltip(`${esc(t.name)} · ${esc(t.status)}`, { direction: "top", offset: [0, -40] }).on("click", () => select(t.id)).addTo(pinLayer);
   }
   if (!didFit && !showRoute && list.some((t) => t.loc)) {
     map.fitBounds(L.latLngBounds(list.filter((t) => t.loc).map((t) => [t.loc.lat, t.loc.lon])).pad(0.4), { maxZoom: 13 });
@@ -183,7 +206,7 @@ function drawPlaces() {
 // ---------- list + details ----------
 function render() {
   const all = state.trucks.map(decorate);
-  const list = all.filter(fits).sort((a, b) => (a.distWork ?? 99) - (b.distWork ?? 99) || Number(b.open) - Number(a.open) || a.name.localeCompare(b.name));
+  const list = all.filter(fits).sort((a, b) => (a.distWork ?? 99) - (b.distWork ?? 99) || Number(b.open) - Number(a.open) || Number(Boolean(b.next)) - Number(Boolean(a.next)) || a.name.localeCompare(b.name));
   $("#result-label").textContent = `${list.length} ${list.length === 1 ? "truck" : "trucks"}`;
   $("#sort-label").textContent = state.profile.workLoc ? "sorted by distance from Work" : "add Work in Profile to sort by distance";
   $("#truck-list").innerHTML = list.length
@@ -207,6 +230,34 @@ function render() {
   $("#follow-count").textContent = Object.values(state.follows).filter(Boolean).length;
 }
 
+const SVG = (d, cls = "") => `<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const ICON = {
+  directions: '<path d="M12 2l10 10-10 10L2 12zM9 14v-3h5M12 8.5l2.5 2.5-2.5 2.5"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  pin: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  chevron: '<path d="M6 9l6 6 6-6"/>',
+  Website: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  "Order online": '<path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"/>',
+  Instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/>',
+  Facebook: '<path d="M14 21v-8h3l.5-3.5H14V7.5c0-1 .4-1.7 1.8-1.7H18V2.7A20 20 0 0 0 15.3 2.5C12.6 2.5 11 4 11 7v2.5H8V13h3v8"/>',
+  Yelp: '<path d="M12 3l2.4 5.6 6 .5-4.6 4 1.4 5.9L12 15.9 6.8 19l1.4-5.9-4.6-4 6-.5z"/>',
+  "Google Maps": '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  Foursquare: '<path d="M7 3h10l-1.5 8H11l-3 5V3zM11 7h5"/>',
+  Nextdoor: '<path d="M3 11l9-7 9 7M6 9.5V20h12V9.5"/>',
+  X: '<path d="M4 4l16 16M20 4L4 20"/>',
+  TikTok: '<path d="M14 3v11a4 4 0 1 1-4-4M14 3c.5 2.5 2.5 4.5 5 4.5"/>',
+};
+
+function hoursList(t) {
+  // Every posted time from now on, grouped by day.
+  const rows = [...(t.cur ? [t.cur] : []), ...t.upcoming].slice(0, 21);
+  if (!rows.length) return '<div class="muted small">No upcoming times posted yet.</div>';
+  return rows.map((s) => {
+    const d = new Date(s.t0);
+    return `<div class="hours-row${s === t.cur ? " now" : ""}"><span class="hours-day">${sameDay(d, new Date()) ? "Today" : `${DAYS[d.getDay()]} ${d.getMonth() + 1}/${d.getDate()}`}</span><span class="hours-place">${esc(s.place)}</span><span class="hours-time">${timeRange(s)}</span></div>`;
+  }).join("");
+}
+
 function renderDetail(t) {
   const el = $("#detail");
   if (!t) { el.hidden = true; el.innerHTML = ""; return; }
@@ -214,7 +265,6 @@ function renderDetail(t) {
   const following = Boolean(state.follows[t.id]);
   const target = t.cur || t.next || t.here;
   const dirUrl = target ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(target.address || target.place)}` : "";
-  // Chronological: recent past stops, where it is now, then what's next.
   const pastShown = state.showAllPast ? t.past : t.past.slice(-4);
   const timeline = [
     ...pastShown.map((s) => ({ s, kind: "past", tag: "Visited" })),
@@ -226,6 +276,9 @@ function renderDetail(t) {
     ["Yelp", t.socials?.yelp], ["Google Maps", `https://www.google.com/maps/search/${encodeURIComponent(t.name + " food truck Seattle")}`],
     ["Foursquare", t.socials?.foursquare], ["Nextdoor", t.socials?.nextdoor], ["X", t.socials?.twitter], ["TikTok", t.socials?.tiktok],
   ].filter(([, u]) => safeUrl(u));
+  const photos = (t.photos || []).filter((p) => safeUrl(p.url));
+  const menu = [...(t.menu || [])].sort((a, b) => Number(Boolean(b.popular)) - Number(Boolean(a.popular)) || Number(Boolean(b.image)) - Number(Boolean(a.image)));
+  const dist = [t.distWork != null ? `${t.distWork.toFixed(1)} mi from Work` : "", t.distHome != null ? `${t.distHome.toFixed(1)} mi from Home` : ""].filter(Boolean).join(" · ");
 
   el.innerHTML = `
     <div class="detail-head">
@@ -238,21 +291,32 @@ function renderDetail(t) {
       </div>
       <button class="icon-btn" id="close-detail" aria-label="Close details"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14161A" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
     </div>
+    <div class="info-rows">
+      <div class="info-row">
+        ${dirUrl ? `<a class="info-ico dir" href="${esc(dirUrl)}" target="_blank" rel="noopener" aria-label="Directions" title="Directions">${SVG(ICON.directions)}</a>` : `<span class="info-ico">${SVG(ICON.pin)}</span>`}
+        <div class="info-text">${target ? `<div class="strong">${esc(target.place)}</div>${target.address && target.address !== target.place ? `<div class="muted small">${esc(target.address)}</div>` : ""}` : '<div class="muted">No location posted yet</div>'}${dist ? `<div class="muted small">${dist}</div>` : ""}</div>
+      </div>
+      <details class="info-row hours">
+        <summary><span class="info-ico">${SVG(ICON.clock)}</span><span class="info-text"><span class="status-line${t.open ? " open" : ""}">${esc(t.status)}</span></span>${SVG(ICON.chevron, "chev")}</summary>
+        <div class="hours-list">${hoursList(t)}</div>
+      </details>
+    </div>
     <div class="actions">
       ${dirUrl ? `<a class="action primary" href="${esc(dirUrl)}" target="_blank" rel="noopener"><span class="circle"><svg viewBox="0 0 24 24"><path d="M12 2l10 10-10 10L2 12zM9 14v-3h5M12 8.5l2.5 2.5-2.5 2.5"/></svg></span>Directions</a>` : ""}
       <button class="action${following ? " on" : ""}" id="follow-btn" aria-pressed="${following}"><span class="circle"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>${following ? "Following" : "Follow"}</button>
       ${safeUrl(t.website) ? `<a class="action" href="${esc(t.website)}" target="_blank" rel="noopener"><span class="circle"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>Website</a>` : ""}
       ${t.phone ? `<a class="action" href="tel:${esc(t.phone.replace(/[^\d+]/g, ""))}"><span class="circle"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>Call</a>` : ""}
     </div>
-    <div class="status-card${t.open ? "" : " closed"}">
-      <div class="strong">${esc(t.status)}</div>
-      ${target ? `<div>${esc(target.place)}${target.address && target.address !== target.place ? `<div class="muted small">${esc(target.address)}</div>` : ""}</div>` : ""}
-      ${t.distWork != null || t.distHome != null ? `<div class="muted small">${[t.distWork != null ? `${t.distWork.toFixed(1)} mi from Work` : "", t.distHome != null ? `${t.distHome.toFixed(1)} mi from Home` : ""].filter(Boolean).join(" · ")}</div>` : ""}
-    </div>
     ${t.description ? `<p class="muted" style="margin:0">${esc(t.description)}</p>` : ""}
+    ${photos.length ? `
+    <div>
+      <h2 style="margin-bottom:8px">Photos</h2>
+      <div class="photo-strip">${photos.map((p, i) => `<a href="${esc(p.url)}" target="_blank" rel="noopener" class="photo${i === 0 ? " big" : ""}" title="${esc(p.caption || p.from)}"><img src="${esc(p.url)}" alt="${esc(p.caption || t.name + " photo")}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.remove()"></a>`).join("")}</div>
+      <div class="muted small" style="margin-top:4px">From ${esc([...new Set(photos.map((p) => p.from.toLowerCase()))].join(" and "))}</div>
+    </div>` : ""}
     <div>
       <div class="section-head">
-        <h2>Route: where it's been and where it's going</h2>
+        <h2>Upcoming stops and route</h2>
         <button class="toggle" id="route-btn" aria-pressed="${state.route}">${state.route ? "Hide on map" : "Show on map"}</button>
       </div>
       <div class="timeline">${timeline.length ? timeline.map(({ s, kind, tag }) => `
@@ -265,19 +329,26 @@ function renderDetail(t) {
         </div>`).join("") : '<div class="muted small">No stops found on this truck\'s site yet.</div>'}</div>
       ${t.past.length > 4 ? `<button class="more-btn" id="past-btn">${state.showAllPast ? "Show fewer past stops" : `Show full history (${t.past.length} past stops)`}</button>` : ""}
     </div>
-    ${(t.menu || []).length ? `
+    ${menu.length ? `
     <div>
       <h2 style="margin-bottom:6px">Menu highlights</h2>
-      ${t.menu.slice(0, 8).map((m) => `<div class="menu-item"><span>${esc(m.item)} ${m.vegan ? '<span class="tag">V</span>' : ""}${m.glutenFree ? '<span class="tag">GF</span>' : ""}</span><span class="muted">${esc(m.price)}</span></div>`).join("")}
-      ${t.menu.length > 8 ? `<div class="muted small" style="margin-top:6px">+${t.menu.length - 8} more items</div>` : ""}
+      ${menu.slice(0, 8).map((m) => `<div class="menu-item">
+        ${safeUrl(m.image) ? `<img class="menu-img" src="${esc(m.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}
+        <span class="menu-name">${esc(m.item)} ${m.popular ? '<span class="tag popular">Popular</span>' : ""}${m.vegan ? '<span class="tag">V</span>' : ""}${m.glutenFree ? '<span class="tag">GF</span>' : ""}</span>
+        <span class="muted">${esc(m.price)}</span></div>`).join("")}
+      ${menu.length > 8 ? `<div class="muted small" style="margin-top:6px">+${menu.length - 8} more items</div>` : ""}
     </div>` : ""}
-    ${links.length ? `<div><h2 style="margin-bottom:8px">Find them online</h2><div class="links">${links.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join("")}</div></div>` : ""}
-    <div class="sources">
-      <div class="eyebrow" style="color:var(--muted);margin-bottom:6px">Where this info came from</div>
+    ${links.length ? `<div><h2 style="margin-bottom:8px">Find them online</h2><div class="links">${links.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${SVG(ICON[n] || ICON.Website)}${n}</a>`).join("")}</div></div>` : ""}
+    <details class="sources">
+      <summary><h6>Where this info came from</h6>${SVG(ICON.chevron, "chev")}</summary>
       ${(t.sources || []).map((s) => `<div class="src"><span><a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">${esc(s.src)}</a> · ${esc(s.field)}</span><span class="muted" style="white-space:nowrap">${ago(s.when)}</span></div>`).join("")}
       <button class="more-btn" id="refresh-btn">Refresh schedule now</button>
-    </div>`;
+    </details>`;
 
+  for (const [sel, key] of [[".hours", "hoursOpen"], [".sources", "sourcesOpen"]]) {
+    const d = el.querySelector(sel);
+    if (d) { d.open = Boolean(state[key]); d.addEventListener("toggle", () => (state[key] = d.open)); }
+  }
   $("#close-detail").onclick = () => { state.sel = null; render(); };
   $("#follow-btn").onclick = () => toggleFollow(t.id);
   $("#route-btn").onclick = () => { state.route = !state.route; render(); };
@@ -323,34 +394,73 @@ function renderFollowing(all) {
   const followed = all.filter((t) => state.follows[t.id]);
   const nearOf = (t, s) => {
     const loc = s && s.lat != null ? { lat: s.lat, lon: s.lon } : null;
-    const w = milesBetween(state.profile.workLoc, loc), h = milesBetween(state.profile.homeLoc, loc);
-    if (w != null && w <= radius) return { where: "Work", d: w };
-    if (h != null && h <= radius) return { where: "Home", d: h };
-    return null;
+    const me = milesBetween(state.here, loc), w = milesBetween(state.profile.workLoc, loc), h = milesBetween(state.profile.homeLoc, loc);
+    const opts = [["you", me], ["Work", w], ["Home", h]].filter(([, d]) => d != null && d <= radius).sort((a, b) => a[1] - b[1]);
+    return opts.length ? { where: opts[0][0], d: opts[0][1] } : null;
   };
+  const hasPlace = state.here || state.profile.workLoc || state.profile.homeLoc;
   $("#followed-list").innerHTML = followed.length ? followed.map((t) => {
     const weekStops = t.upcoming.filter((s) => s.t0 < Date.now() + 7 * 864e5);
     const near = weekStops.map((s) => ({ s, n: nearOf(t, s) })).filter((x) => x.n);
+    const spot = t.cur || t.next || t.here;
     return `<div class="card follow-card">
       ${thumb(t)}
       <div class="grow">
         <div class="row"><span class="strong" style="font-family:'Space Grotesk';font-size:19px">${esc(t.name)}</span>
-        ${state.profile.workLoc || state.profile.homeLoc ? `<span class="near${near.length ? "" : " far"}">${near.length ? `${near.length} stop${near.length > 1 ? "s" : ""} within ${radius} mi this week` : "Not near you this week"}</span>` : ""}</div>
-        <div class="muted" style="font-size:14px;margin-top:4px">${esc(t.status)}${t.here ? " · " + esc(t.here.place) : ""}</div>
+        ${hasPlace ? `<span class="near${near.length ? "" : " far"}">${near.length ? `${near.length} stop${near.length > 1 ? "s" : ""} within ${radius} mi this week` : "Outside your radius"}</span>` : ""}</div>
+        <div class="muted" style="font-size:14px;margin-top:4px">${esc((t.cuisines || [])[0] || "Food truck")} · ${esc(t.status)}</div>
+        ${spot ? `<div class="muted" style="font-size:14px">${esc(spot.address && spot.address !== spot.place ? `${spot.place}, ${spot.address}` : spot.place)}</div>` : ""}
         <div style="font-size:13px;margin-top:8px">This week: ${weekStops.length ? weekStops.map((s) => `${DAYS[new Date(s.t0).getDay()]} ${esc(s.place)}`).join(", ") : "no stops posted"}</div>
       </div>
       <div class="row">
-        <button class="btn-outline" data-view-route="${esc(t.id)}">See route</button>
-        <button class="btn-outline" data-unfollow="${esc(t.id)}" style="color:var(--accent-dark)">Unfollow</button>
+        <button class="btn-outline" data-view-route="${esc(t.id)}">View on map</button>
+        <button class="btn-ghost" data-unfollow="${esc(t.id)}">Unfollow</button>
       </div>
     </div>`;
   }).join("") : '<div class="card muted">You aren\'t following any trucks yet. Open one on the map and tap Follow.</div>';
 
-  const nowNear = followed.flatMap((t) => [t.cur, ...t.upcoming.slice(0, 3)].filter(Boolean).map((s) => ({ t, s, n: nearOf(t, s) }))).filter((x) => x.n).sort((a, b) => a.s.t0 - b.s.t0).slice(0, 3);
-  $("#nearby-now").innerHTML = nowNear.length ? nowNear.map(({ t, s, n }) => `
-    <div class="notif"><div class="strong">${esc(t.name)} · ${n.d.toFixed(1)} mi from ${n.where}</div>
-    <div class="muted-light">${s === t.cur ? "Parked now at" : fmtDate(new Date(s.t0)) + " " + fmtTime(new Date(s.t0)) + " at"} ${esc(s.place)}, ${timeRange(s)}</div></div>`).join("")
-    : `<div class="notif">${state.profile.workLoc || state.profile.homeLoc ? "No followed trucks are coming within your radius soon. Widen it or follow more trucks." : "Add your Home or Work address in Profile to get nearby alerts."}</div>`;
+  // "Trucks near you": the alert and the Live Activity, one row per truck.
+  const nowNear = followed.flatMap((t) => [t.cur, ...t.upcoming.slice(0, 3)].filter(Boolean).map((s) => ({ t, s, n: nearOf(t, s) })))
+    .filter((x) => x.n).sort((a, b) => a.s.t0 - b.s.t0)
+    .filter((x, i, arr) => arr.findIndex((y) => y.t.id === x.t.id) === i).slice(0, 4);
+  $("#nearby-now").innerHTML = nowNear.length ? nowNear.map(({ t, s, n }) => {
+    const live = s === t.cur;
+    const total = (s.t1 || s.t0) - s.t0, left = Math.max(0, (s.t1 || 0) - Date.now());
+    const pct = live && total > 0 ? Math.round(100 * (1 - left / total)) : 0;
+    return `<div class="near-row${live ? " live" : ""}">
+      ${thumb(t, "sm")}
+      <div class="near-body">
+        <div class="strong">${esc(t.name)}</div>
+        <div class="near-dist">${n.d.toFixed(1)} mi from ${n.where === "you" ? "you" : n.where}</div>
+        <div class="muted-light small">${live ? "Parked now at" : `${fmtDate(new Date(s.t0))} ${fmtTime(new Date(s.t0))} at`} ${esc(s.place)}</div>
+        ${live ? `<div class="live-bar"><i style="width:${pct}%"></i></div><div class="muted-light small">Serving until ${fmtTime(new Date(s.t1))} · ${Math.round(left / 60000)} min left</div>` : `<div class="muted-light small">${timeRange(s)}</div>`}
+      </div>
+      <span class="near-tag">${live ? "Live" : "Soon"}</span>
+    </div>`;
+  }).join("")
+    : `<div class="near-row empty">${hasPlace ? "No followed trucks are coming within your radius soon. Widen it or follow more trucks." : "Use your location or add Home or Work in Profile to get nearby alerts."}</div>`;
+  drawRadiusMap();
+}
+
+// Small map on the Following page: you in the middle, your alert radius around you.
+let radiusMap, radiusLayer;
+function drawRadiusMap() {
+  const box = $("#radius-map");
+  if (!box || $("#view-following").hidden) return;
+  if (!radiusMap) {
+    radiusMap = L.map(box, { zoomControl: false, attributionControl: false, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, touchZoom: false });
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(radiusMap);
+    radiusLayer = L.layerGroup().addTo(radiusMap);
+  }
+  radiusMap.invalidateSize();
+  radiusLayer.clearLayers();
+  const p = state.profile;
+  const [center, label] = state.here ? [state.here, "You"] : p.workLoc ? [p.workLoc, "Work"] : p.homeLoc ? [p.homeLoc, "Home"] : [{ lat: SEATTLE[0], lon: SEATTLE[1] }, "Seattle"];
+  radiusMap.setView([center.lat, center.lon], 13);
+  const circle = L.circle([center.lat, center.lon], { radius: (p.radius || 1.5) * 1609.34, color: "#C2410C", weight: 2, dashArray: "4 6", fillOpacity: 0.08 }).addTo(radiusLayer);
+  L.marker([center.lat, center.lon], { icon: L.divIcon({ className: "", iconSize: [18, 18], iconAnchor: [9, 9], html: '<div class="me-dot"></div>' }), interactive: false }).addTo(radiusLayer);
+  radiusMap.fitBounds(circle.getBounds().pad(0.15));
+  $("#radius-center").textContent = label === "Seattle" ? "Centered on Seattle until we know where you are" : `Centered on ${label === "You" ? "your current location" : `your ${label} address`}`;
 }
 
 // ---------- owners ----------
@@ -514,6 +624,7 @@ function route() {
   document.querySelectorAll("[data-tab]").forEach((a) => a.classList.toggle("active", a.dataset.tab === tab));
   if (tab === "map") setTimeout(() => map.invalidateSize(), 0);
   if (tab === "owners") renderDashboard();
+  if (tab === "following") setTimeout(drawRadiusMap, 0);
 }
 window.addEventListener("hashchange", route);
 
@@ -534,6 +645,15 @@ async function loadStatus() {
   $("#api-status").textContent = `Tavily ${s.tavily ? "on" : "off"} · Claude ${s.claude ? "on" : "off (add ANTHROPIC_API_KEY)"}`;
 }
 
+$("#use-location").onclick = () => {
+  const btn = $("#use-location");
+  if (!navigator.geolocation) { btn.textContent = "Location isn't available in this browser"; return; }
+  btn.textContent = "Finding you…";
+  navigator.geolocation.getCurrentPosition(
+    (pos) => { state.here = { lat: pos.coords.latitude, lon: pos.coords.longitude }; btn.textContent = "Using your current location"; render(); },
+    () => { btn.textContent = "Couldn't get your location"; },
+    { timeout: 10000 });
+};
 fillProfile();
 renderChips();
 drawPlaces();

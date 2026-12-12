@@ -69,6 +69,10 @@ export async function findListings(name, city = "Seattle") {
   const res = await getClient().search(`"${name}" food truck ${city} Yelp Instagram Facebook`, {
     maxResults: 10,
     searchDepth: "basic",
+    includeImages: true,
+    includeImageDescriptions: true,
   });
-  return (res.results || []).map((r) => ({ url: r.url, title: r.title, snippet: (r.content || "").slice(0, 300) }));
+  const out = (res.results || []).map((r) => ({ url: r.url, title: r.title, snippet: (r.content || "").slice(0, 300) }));
+  out.images = res.images || [];
+  return out;
 }

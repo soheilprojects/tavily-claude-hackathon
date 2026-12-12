@@ -66,7 +66,7 @@ app.post("/api/trucks/:id/refresh", async (req, res) => {
 // Seed step: find candidate truck websites with Tavily search.
 app.post("/api/discover", async (req, res) => {
   try {
-    const known = new Set(Object.values(db.trucks).map((t) => new URL(t.website).origin));
+    const known = new Set(Object.values(db.trucks).filter((t) => t.website).map((t) => new URL(t.website).origin));
     const sites = await discoverTruckSites();
     res.json(sites.filter((s) => !known.has(new URL(s.url).origin)));
   } catch (e) {

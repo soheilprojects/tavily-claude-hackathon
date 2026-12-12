@@ -1,6 +1,7 @@
 // The pipeline that turns one truck website into a truck profile:
 //   Tavily extract -> calendar feed -> Claude parsing (+ image reading) -> geocoding
 import { extractPages, findListings } from "./tavily.js";
+import { enrichMedia } from "./media.js";
 import { findCalendarIds, fetchCalendarStops, parseCalendarTemplateLinks } from "./calendar.js";
 import { claudeEnabled, extractProfile, readScheduleImage } from "./claude.js";
 import { geocodeStops } from "./geocode.js";
@@ -213,6 +214,7 @@ export async function ingestTruck(url, { log = () => {}, submittedBy = "search",
     }
   }
 
+  let webImages = [];
   log("Looking for review and social pages with Tavily");
   try {
     const listings = await findListings(name);
@@ -223,10 +225,14 @@ export async function ingestTruck(url, { log = () => {}, submittedBy = "search",
     truck.socials.foursquare ||= pickUrl(/foursquare\.com\/v\//);
     truck.socials.nextdoor ||= pickUrl(/nextdoor\.com\/pages\//);
     Object.assign(truck, ratingFrom(listings, name));
+    webImages = listings.images || [];
     if (listings.length) sources.push({ src: "Tavily search", field: "review and social links", url: `https://www.google.com/search?q=${encodeURIComponent(name + " food truck")}`, when: nowIso() });
   } catch (e) {
     log(`Listing search failed: ${e.message}`);
   }
+
+  enrichMedia(truck, { html, text, images, webImages, url });
+  if (truck.photos.length) log(`Found ${truck.photos.length} photos`);
 
   log("Placing stops on the map");
   await geocodeStops(truck);

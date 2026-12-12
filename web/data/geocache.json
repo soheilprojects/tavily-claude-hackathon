@@ -93,5 +93,9 @@
   "17625 Northeast 65th Street, Redmond, WA, 98052, United States": {
     "lat": 47.6635829,
     "lon": -122.1050412
+  },
+  "400 Fairview Ave N, Seattle": {
+    "lat": 47.6224575,
+    "lon": -122.3338529
   }
 }

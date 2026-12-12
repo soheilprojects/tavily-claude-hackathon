@@ -21,7 +21,22 @@ if (process.argv.includes("--repo")) {
   const { MERCHANTS } = await import(pathToFileURL(path.join(here, "..", "..", "src", "db", "seed.js")).href);
   for (const m of MERCHANTS) {
     const site = m.sources.find((s) => s.type === "website")?.url;
-    if (!site) { console.log(`(skipping ${m.name}: no website yet)`); continue; }
+    if (!site) {
+      // No website: list it anyway with what the curated list knows.
+      const { db, slugify } = await import("../lib/store.js");
+      const id = slugify(m.name);
+      const social = (type) => m.sources.find((s) => s.type === type)?.url || "";
+      db.trucks[id] ||= { id, stops: {}, sources: [], menu: [], photos: [] };
+      Object.assign(db.trucks[id], {
+        name: m.name, description: m.description || "", website: "",
+        cuisines: m.tags.filter((t) => t.type === "cuisine").map((t) => t.name),
+        socials: { ...(db.trucks[id].socials || {}), instagram: social("instagram"), facebook: social("facebook") },
+        submittedBy: "repo list",
+      });
+      db.saveTrucks();
+      console.log(`(listed ${m.name} without a website; no schedule source yet)`);
+      continue;
+    }
     jobs.push({
       url: site,
       known: {

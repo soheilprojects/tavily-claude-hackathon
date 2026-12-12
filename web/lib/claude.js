@@ -21,6 +21,8 @@ const MenuItem = z.object({
   section: z.string().describe("Menu section heading, or empty string"),
   vegan: z.boolean(),
   glutenFree: z.boolean(),
+  popular: z.boolean().describe("True only if the page marks it popular, a favorite, signature or best seller"),
+  image: z.string().describe("URL of this item's photo if one of the given image URLs clearly shows it, else empty string"),
 });
 
 const Stop = z.object({

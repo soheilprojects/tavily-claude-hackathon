@@ -63,12 +63,6 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V8M12 8c-2-1-3-3-3-5 2 0 3 2 3 5zm0 0c2-1 3-3 3-5-2 0-3 2-3 5zM12 13c-2-1-4-2-4-4 2 0 4 2 4 4zm0 0c2-1 4-2 4-4-2 0-4 2-4 4zM4 4l16 16" /></svg>Gluten free
       </button>
     </div>
-    <div class="legend">
-      <span><i class="dot dot-open"></i>Open now</span>
-      <span><i class="dot dot-later"></i>Opens later</span>
-      <span id="legend-route" hidden><i class="line-past"></i>Where it's been <i class="line-next"></i>Next stops</span>
-      <span class="muted">Schedules from truck websites and calendars, found with Tavily</span>
-    </div>
   </section>
 </main>
 
@@ -84,10 +78,12 @@
       <label for="radius-fav" class="strong">Alert radius: <span class="radius-text">1.5</span> mi</label>
       <input id="radius-fav" class="radius-input" type="range" min="0.25" max="5" step="0.25" value="1.5">
       <div class="range-ends"><span>0.25 mi</span><span>5 mi</span></div>
+      <div id="radius-map" class="radius-map" role="img" aria-label="Map of your alert radius"></div>
+      <div class="row" style="justify-content:space-between"><span id="radius-center" class="muted small"></span><button type="button" class="btn-link" id="use-location">Use my location</button></div>
     </div>
     <div class="card dark">
-      <div class="eyebrow">Nearby favorites right now</div>
-      <div id="nearby-now" class="stack-sm"></div>
+      <div class="eyebrow">Trucks near you</div>
+      <div id="nearby-now" class="near-grid"></div>
       <div class="muted-light small">Push alerts and Live Activity need the phone app. This web demo shows them here instead.</div>
     </div>
   </aside>
