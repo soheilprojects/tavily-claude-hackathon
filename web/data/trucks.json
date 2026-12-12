@@ -1,0 +1,1690 @@
+{
+  "tats-truck": {
+    "id": "tats-truck",
+    "createdAt": "2026-12-12T19:27:06.418Z",
+    "stops": {
+      "2026-06-16T18:00:00.000Z|skyline tower, 10900 ne 4th st, bellevue, wa 98004, usa": {
+        "start": "2026-06-16T18:00:00.000Z",
+        "end": "2026-06-16T21:00:00.000Z",
+        "place": "Skyline(Bellevue)",
+        "address": "Skyline Tower, 10900 NE 4th St, Bellevue, WA 98004, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6140633,
+        "lon": -122.1942132
+      },
+      "2026-06-18T18:00:00.000Z|311 terry ave n, seattle, wa 98109, usa": {
+        "start": "2026-06-18T18:00:00.000Z",
+        "end": "2026-06-18T21:00:00.000Z",
+        "place": "South Lake Union",
+        "address": "311 Terry Ave N, Seattle, WA 98109, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6212213,
+        "lon": -122.3374725
+      },
+      "2026-06-19T19:00:00.000Z|hellbent brewing special friday fifa night!": {
+        "start": "2026-06-19T19:00:00.000Z",
+        "end": "2026-06-20T01:30:00.000Z",
+        "place": "Hellbent Brewing Special Friday Fifa Night!",
+        "address": "",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics"
+      },
+      "2026-06-20T19:00:00.000Z|chuck's hop shop greenwood, 656 nw 85th st, seattle, wa 98117, usa": {
+        "start": "2026-06-20T19:00:00.000Z",
+        "end": "2026-06-21T02:00:00.000Z",
+        "place": "Chucks Hop Shop (Greenwood)",
+        "address": "Chuck's Hop Shop Greenwood, 656 NW 85th St, Seattle, WA 98117, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6908981,
+        "lon": -122.3657352
+      },
+      "2026-06-23T18:00:00.000Z|skyline tower, 10900 ne 4th st, bellevue, wa 98004, usa": {
+        "start": "2026-06-23T18:00:00.000Z",
+        "end": "2026-06-23T21:00:00.000Z",
+        "place": "Skyline(Bellevue)",
+        "address": "Skyline Tower, 10900 NE 4th St, Bellevue, WA 98004, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6140633,
+        "lon": -122.1942132
+      },
+      "2026-06-25T18:00:00.000Z|311 terry ave n, seattle, wa 98109, usa": {
+        "start": "2026-06-25T18:00:00.000Z",
+        "end": "2026-06-25T21:00:00.000Z",
+        "place": "South Lake Union",
+        "address": "311 Terry Ave N, Seattle, WA 98109, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6212213,
+        "lon": -122.3374725
+      },
+      "2026-06-26T00:00:00.000Z|hellbent brewing company, 13035 lake city way ne, seattle, wa 98125, usa": {
+        "start": "2026-06-26T00:00:00.000Z",
+        "end": "2026-06-26T03:00:00.000Z",
+        "place": "Hellbent (Lake City)",
+        "address": "Hellbent Brewing Company, 13035 Lake City Way NE, Seattle, WA 98125, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.7238772,
+        "lon": -122.2931111
+      },
+      "2026-06-26T18:00:00.000Z|820 stewart st, seattle, wa 98101": {
+        "start": "2026-06-26T18:00:00.000Z",
+        "end": "2026-06-26T21:00:00.000Z",
+        "place": "Private Event - No Downtown Today",
+        "address": "820 Stewart St, Seattle, WA 98101 ",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6156931,
+        "lon": -122.3348958
+      },
+      "2026-06-27T20:00:00.000Z|1108 nw 52'nd st seattle 98107": {
+        "start": "2026-06-27T20:00:00.000Z",
+        "end": "2026-06-28T02:30:00.000Z",
+        "place": "Stoup Brewery Ballard",
+        "address": "1108 NW 52'nd st Seattle 98107",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6666124,
+        "lon": -122.3711856
+      },
+      "2026-06-30T18:00:00.000Z|skyline tower, 10900 ne 4th st, bellevue, wa 98004, usa": {
+        "start": "2026-06-30T18:00:00.000Z",
+        "end": "2026-06-30T21:00:00.000Z",
+        "place": "Skyline(Bellevue)",
+        "address": "Skyline Tower, 10900 NE 4th St, Bellevue, WA 98004, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6140633,
+        "lon": -122.1942132
+      },
+      "2026-07-02T18:00:00.000Z|311 terry ave n, seattle, wa 98109, usa": {
+        "start": "2026-07-02T18:00:00.000Z",
+        "end": "2026-07-02T21:00:00.000Z",
+        "place": "South Lake Union",
+        "address": "311 Terry Ave N, Seattle, WA 98109, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6212213,
+        "lon": -122.3374725
+      },
+      "2026-07-03T18:00:00.000Z|820 stewart st, seattle, wa 98101": {
+        "start": "2026-07-03T18:00:00.000Z",
+        "end": "2026-07-03T21:00:00.000Z",
+        "place": "Downtown Seattle",
+        "address": "820 Stewart St, Seattle, WA 98101 ",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6156931,
+        "lon": -122.3348958
+      },
+      "2026-07-07T18:00:00.000Z|skyline tower, 10900 ne 4th st, bellevue, wa 98004, usa": {
+        "start": "2026-07-07T18:00:00.000Z",
+        "end": "2026-07-07T21:00:00.000Z",
+        "place": "Skyline(Bellevue)",
+        "address": "Skyline Tower, 10900 NE 4th St, Bellevue, WA 98004, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6140633,
+        "lon": -122.1942132
+      },
+      "2026-07-09T18:00:00.000Z|311 terry ave n, seattle, wa 98109, usa": {
+        "start": "2026-07-09T18:00:00.000Z",
+        "end": "2026-07-09T21:00:00.000Z",
+        "place": "South Lake Union",
+        "address": "311 Terry Ave N, Seattle, WA 98109, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6212213,
+        "lon": -122.3374725
+      },
+      "2026-07-10T00:00:00.000Z|hellbent brewing company, 13035 lake city way ne, seattle, wa 98125, usa": {
+        "start": "2026-07-10T00:00:00.000Z",
+        "end": "2026-07-10T03:00:00.000Z",
+        "place": "Hellbent (Lake City)",
+        "address": "Hellbent Brewing Company, 13035 Lake City Way NE, Seattle, WA 98125, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.7238772,
+        "lon": -122.2931111
+      },
+      "2026-07-10T18:00:00.000Z|820 stewart st, seattle, wa 98101": {
+        "start": "2026-07-10T18:00:00.000Z",
+        "end": "2026-07-10T21:00:00.000Z",
+        "place": "Downtown Seattle",
+        "address": "820 Stewart St, Seattle, WA 98101 ",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6156931,
+        "lon": -122.3348958
+      },
+      "2026-07-11T20:00:00.000Z|1108 nw 52'nd st seattle 98107": {
+        "start": "2026-07-11T20:00:00.000Z",
+        "end": "2026-07-12T02:30:00.000Z",
+        "place": "Stoup Brewery Ballard",
+        "address": "1108 NW 52'nd st Seattle 98107",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6666124,
+        "lon": -122.3711856
+      },
+      "2026-07-14T18:00:00.000Z|skyline tower, 10900 ne 4th st, bellevue, wa 98004, usa": {
+        "start": "2026-07-14T18:00:00.000Z",
+        "end": "2026-07-14T21:00:00.000Z",
+        "place": "Skyline(Bellevue)",
+        "address": "Skyline Tower, 10900 NE 4th St, Bellevue, WA 98004, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6140633,
+        "lon": -122.1942132
+      },
+      "2026-07-16T18:00:00.000Z|311 terry ave n, seattle, wa 98109, usa": {
+        "start": "2026-07-16T18:00:00.000Z",
+        "end": "2026-07-16T20:00:00.000Z",
+        "place": "South Lake Union",
+        "address": "311 Terry Ave N, Seattle, WA 98109, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6212213,
+        "lon": -122.3374725
+      },
+      "2026-07-16T22:00:00.000Z|12363 lake city way ne, seattle, wa 98125, usa": {
+        "start": "2026-07-16T22:00:00.000Z",
+        "end": "2026-07-17T02:00:00.000Z",
+        "place": "Lake City Makers Market",
+        "address": "12363 Lake City Way NE, Seattle, WA 98125, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.7191093,
+        "lon": -122.295883
+      },
+      "2026-07-17T18:00:00.000Z|820 stewart st, seattle, wa 98101": {
+        "start": "2026-07-17T18:00:00.000Z",
+        "end": "2026-07-17T21:00:00.000Z",
+        "place": "Downtown Seattle",
+        "address": "820 Stewart St, Seattle, WA 98101 ",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6156931,
+        "lon": -122.3348958
+      },
+      "2026-07-28T18:00:00.000Z|skyline tower, 10900 ne 4th st, bellevue, wa 98004, usa": {
+        "start": "2026-07-28T18:00:00.000Z",
+        "end": "2026-07-28T21:00:00.000Z",
+        "place": "Skyline(Bellevue)",
+        "address": "Skyline Tower, 10900 NE 4th St, Bellevue, WA 98004, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6140633,
+        "lon": -122.1942132
+      },
+      "2026-07-30T18:00:00.000Z|311 terry ave n, seattle, wa 98109, usa": {
+        "start": "2026-07-30T18:00:00.000Z",
+        "end": "2026-07-30T21:00:00.000Z",
+        "place": "South Lake Union",
+        "address": "311 Terry Ave N, Seattle, WA 98109, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6212213,
+        "lon": -122.3374725
+      },
+      "2026-07-31T18:00:00.000Z|820 stewart st, seattle, wa 98101": {
+        "start": "2026-07-31T18:00:00.000Z",
+        "end": "2026-07-31T21:00:00.000Z",
+        "place": "Downtown Seattle",
+        "address": "820 Stewart St, Seattle, WA 98101 ",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6156931,
+        "lon": -122.3348958
+      },
+      "2026-08-01T19:00:00.000Z|chuck's hop shop greenwood, 656 nw 85th st, seattle, wa 98117, usa": {
+        "start": "2026-08-01T19:00:00.000Z",
+        "end": "2026-08-02T02:00:00.000Z",
+        "place": "Chucks Hop Shop (Greenwood)",
+        "address": "Chuck's Hop Shop Greenwood, 656 NW 85th St, Seattle, WA 98117, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6908981,
+        "lon": -122.3657352
+      },
+      "2026-08-04T18:00:00.000Z|skyline tower, 10900 ne 4th st, bellevue, wa 98004, usa": {
+        "start": "2026-08-04T18:00:00.000Z",
+        "end": "2026-08-04T21:00:00.000Z",
+        "place": "Skyline(Bellevue)",
+        "address": "Skyline Tower, 10900 NE 4th St, Bellevue, WA 98004, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6140633,
+        "lon": -122.1942132
+      },
+      "2026-08-06T18:00:00.000Z|311 terry ave n, seattle, wa 98109, usa": {
+        "start": "2026-08-06T18:00:00.000Z",
+        "end": "2026-08-06T21:00:00.000Z",
+        "place": "South Lake Union",
+        "address": "311 Terry Ave N, Seattle, WA 98109, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6212213,
+        "lon": -122.3374725
+      },
+      "2026-08-07T00:00:00.000Z|hellbent brewing company, 13035 lake city way ne, seattle, wa 98125, usa": {
+        "start": "2026-08-07T00:00:00.000Z",
+        "end": "2026-08-07T03:00:00.000Z",
+        "place": "Hellbent (Lake City)",
+        "address": "Hellbent Brewing Company, 13035 Lake City Way NE, Seattle, WA 98125, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.7238772,
+        "lon": -122.2931111
+      },
+      "2026-08-07T18:00:00.000Z|820 stewart st, seattle, wa 98101": {
+        "start": "2026-08-07T18:00:00.000Z",
+        "end": "2026-08-07T21:00:00.000Z",
+        "place": "Downtown Seattle",
+        "address": "820 Stewart St, Seattle, WA 98101 ",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6156931,
+        "lon": -122.3348958
+      },
+      "2026-08-08T20:00:00.000Z|1108 nw 52'nd st seattle 98107": {
+        "start": "2026-08-08T20:00:00.000Z",
+        "end": "2026-08-09T02:30:00.000Z",
+        "place": "Stoup Brewery Ballard",
+        "address": "1108 NW 52'nd st Seattle 98107",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6666124,
+        "lon": -122.3711856
+      },
+      "2026-08-11T18:00:00.000Z|skyline tower, 10900 ne 4th st, bellevue, wa 98004, usa": {
+        "start": "2026-08-11T18:00:00.000Z",
+        "end": "2026-08-11T21:00:00.000Z",
+        "place": "Skyline(Bellevue)",
+        "address": "Skyline Tower, 10900 NE 4th St, Bellevue, WA 98004, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6140633,
+        "lon": -122.1942132
+      },
+      "2026-08-14T18:00:00.000Z|820 stewart st, seattle, wa 98101": {
+        "start": "2026-08-14T18:00:00.000Z",
+        "end": "2026-08-14T21:00:00.000Z",
+        "place": "Downtown Seattle",
+        "address": "820 Stewart St, Seattle, WA 98101 ",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6156931,
+        "lon": -122.3348958
+      },
+      "2026-08-15T19:00:00.000Z|chuck's hop shop greenwood, 656 nw 85th st, seattle, wa 98117, usa": {
+        "start": "2026-08-15T19:00:00.000Z",
+        "end": "2026-08-16T02:00:00.000Z",
+        "place": "Chucks Hop Shop (Greenwood)",
+        "address": "Chuck's Hop Shop Greenwood, 656 NW 85th St, Seattle, WA 98117, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6908981,
+        "lon": -122.3657352
+      },
+      "2026-08-18T18:00:00.000Z|skyline tower, 10900 ne 4th st, bellevue, wa 98004, usa": {
+        "start": "2026-08-18T18:00:00.000Z",
+        "end": "2026-08-18T21:00:00.000Z",
+        "place": "Skyline(Bellevue)",
+        "address": "Skyline Tower, 10900 NE 4th St, Bellevue, WA 98004, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6140633,
+        "lon": -122.1942132
+      },
+      "2026-08-20T18:00:00.000Z|311 terry ave n, seattle, wa 98109, usa": {
+        "start": "2026-08-20T18:00:00.000Z",
+        "end": "2026-08-20T21:00:00.000Z",
+        "place": "South Lake Union",
+        "address": "311 Terry Ave N, Seattle, WA 98109, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6212213,
+        "lon": -122.3374725
+      },
+      "2026-08-21T00:00:00.000Z|hellbent brewing company, 13035 lake city way ne, seattle, wa 98125, usa": {
+        "start": "2026-08-21T00:00:00.000Z",
+        "end": "2026-08-21T03:00:00.000Z",
+        "place": "Hellbent (Lake City)",
+        "address": "Hellbent Brewing Company, 13035 Lake City Way NE, Seattle, WA 98125, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.7238772,
+        "lon": -122.2931111
+      },
+      "2026-08-21T18:00:00.000Z|820 stewart st, seattle, wa 98101": {
+        "start": "2026-08-21T18:00:00.000Z",
+        "end": "2026-08-21T21:00:00.000Z",
+        "place": "Downtown Seattle",
+        "address": "820 Stewart St, Seattle, WA 98101 ",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6156931,
+        "lon": -122.3348958
+      },
+      "2026-08-22T20:00:00.000Z|1108 nw 52'nd st seattle 98107": {
+        "start": "2026-08-22T20:00:00.000Z",
+        "end": "2026-08-23T02:30:00.000Z",
+        "place": "Stoup Brewery Ballard",
+        "address": "1108 NW 52'nd st Seattle 98107",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6666124,
+        "lon": -122.3711856
+      },
+      "2026-08-25T18:00:00.000Z|skyline tower, 10900 ne 4th st, bellevue, wa 98004, usa": {
+        "start": "2026-08-25T18:00:00.000Z",
+        "end": "2026-08-25T21:00:00.000Z",
+        "place": "Skyline(Bellevue)",
+        "address": "Skyline Tower, 10900 NE 4th St, Bellevue, WA 98004, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6140633,
+        "lon": -122.1942132
+      },
+      "2026-08-27T18:00:00.000Z|311 terry ave n, seattle, wa 98109, usa": {
+        "start": "2026-08-27T18:00:00.000Z",
+        "end": "2026-08-27T21:00:00.000Z",
+        "place": "South Lake Union",
+        "address": "311 Terry Ave N, Seattle, WA 98109, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6212213,
+        "lon": -122.3374725
+      },
+      "2026-08-28T18:00:00.000Z|820 stewart st, seattle, wa 98101": {
+        "start": "2026-08-28T18:00:00.000Z",
+        "end": "2026-08-28T21:00:00.000Z",
+        "place": "Downtown Seattle",
+        "address": "820 Stewart St, Seattle, WA 98101 ",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6156931,
+        "lon": -122.3348958
+      },
+      "2026-08-29T19:00:00.000Z|chuck's hop shop greenwood, 656 nw 85th st, seattle, wa 98117, usa": {
+        "start": "2026-08-29T19:00:00.000Z",
+        "end": "2026-08-30T02:00:00.000Z",
+        "place": "Chucks Hop Shop (Greenwood)",
+        "address": "Chuck's Hop Shop Greenwood, 656 NW 85th St, Seattle, WA 98117, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6908981,
+        "lon": -122.3657352
+      },
+      "2026-09-01T18:00:00.000Z|skyline tower, 10900 ne 4th st, bellevue, wa 98004, usa": {
+        "start": "2026-09-01T18:00:00.000Z",
+        "end": "2026-09-01T21:00:00.000Z",
+        "place": "Skyline(Bellevue)",
+        "address": "Skyline Tower, 10900 NE 4th St, Bellevue, WA 98004, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6140633,
+        "lon": -122.1942132
+      },
+      "2026-09-03T18:00:00.000Z|311 terry ave n, seattle, wa 98109, usa": {
+        "start": "2026-09-03T18:00:00.000Z",
+        "end": "2026-09-03T21:00:00.000Z",
+        "place": "South Lake Union",
+        "address": "311 Terry Ave N, Seattle, WA 98109, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6212213,
+        "lon": -122.3374725
+      },
+      "2026-09-04T00:00:00.000Z|hellbent brewing company, 13035 lake city way ne, seattle, wa 98125, usa": {
+        "start": "2026-09-04T00:00:00.000Z",
+        "end": "2026-09-04T03:00:00.000Z",
+        "place": "Hellbent (Lake City)",
+        "address": "Hellbent Brewing Company, 13035 Lake City Way NE, Seattle, WA 98125, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.7238772,
+        "lon": -122.2931111
+      },
+      "2026-09-04T18:00:00.000Z|820 stewart st, seattle, wa 98101": {
+        "start": "2026-09-04T18:00:00.000Z",
+        "end": "2026-09-04T21:00:00.000Z",
+        "place": "Downtown Seattle",
+        "address": "820 Stewart St, Seattle, WA 98101 ",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6156931,
+        "lon": -122.3348958
+      },
+      "2026-09-05T20:00:00.000Z|1108 nw 52'nd st seattle 98107": {
+        "start": "2026-09-05T20:00:00.000Z",
+        "end": "2026-09-06T02:30:00.000Z",
+        "place": "Stoup Brewery Ballard",
+        "address": "1108 NW 52'nd st Seattle 98107",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6666124,
+        "lon": -122.3711856
+      },
+      "2026-09-08T18:00:00.000Z|skyline tower, 10900 ne 4th st, bellevue, wa 98004, usa": {
+        "start": "2026-09-08T18:00:00.000Z",
+        "end": "2026-09-08T21:00:00.000Z",
+        "place": "Skyline(Bellevue)",
+        "address": "Skyline Tower, 10900 NE 4th St, Bellevue, WA 98004, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6140633,
+        "lon": -122.1942132
+      },
+      "2026-09-10T18:00:00.000Z|311 terry ave n, seattle, wa 98109, usa": {
+        "start": "2026-09-10T18:00:00.000Z",
+        "end": "2026-09-10T21:00:00.000Z",
+        "place": "South Lake Union",
+        "address": "311 Terry Ave N, Seattle, WA 98109, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6212213,
+        "lon": -122.3374725
+      },
+      "2026-09-11T18:00:00.000Z|820 stewart st, seattle, wa 98101": {
+        "start": "2026-09-11T18:00:00.000Z",
+        "end": "2026-09-11T21:00:00.000Z",
+        "place": "Downtown Seattle",
+        "address": "820 Stewart St, Seattle, WA 98101 ",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6156931,
+        "lon": -122.3348958
+      },
+      "2026-09-12T19:00:00.000Z|chuck's hop shop greenwood, 656 nw 85th st, seattle, wa 98117, usa": {
+        "start": "2026-09-12T19:00:00.000Z",
+        "end": "2026-09-13T02:00:00.000Z",
+        "place": "Chucks Hop Shop (Greenwood)",
+        "address": "Chuck's Hop Shop Greenwood, 656 NW 85th St, Seattle, WA 98117, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6908981,
+        "lon": -122.3657352
+      },
+      "2026-09-15T18:00:00.000Z|skyline tower, 10900 ne 4th st, bellevue, wa 98004, usa": {
+        "start": "2026-09-15T18:00:00.000Z",
+        "end": "2026-09-15T21:00:00.000Z",
+        "place": "Skyline(Bellevue)",
+        "address": "Skyline Tower, 10900 NE 4th St, Bellevue, WA 98004, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6140633,
+        "lon": -122.1942132
+      },
+      "2026-09-17T18:00:00.000Z|311 terry ave n, seattle, wa 98109, usa": {
+        "start": "2026-09-17T18:00:00.000Z",
+        "end": "2026-09-17T21:00:00.000Z",
+        "place": "South Lake Union",
+        "address": "311 Terry Ave N, Seattle, WA 98109, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6212213,
+        "lon": -122.3374725
+      },
+      "2026-09-18T18:00:00.000Z|820 stewart st, seattle, wa 98101": {
+        "start": "2026-09-18T18:00:00.000Z",
+        "end": "2026-09-18T21:00:00.000Z",
+        "place": "Downtown Seattle",
+        "address": "820 Stewart St, Seattle, WA 98101 ",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6156931,
+        "lon": -122.3348958
+      },
+      "2026-09-19T20:00:00.000Z|1108 nw 52'nd st seattle 98107": {
+        "start": "2026-09-19T20:00:00.000Z",
+        "end": "2026-09-20T02:30:00.000Z",
+        "place": "Stoup Brewery Ballard",
+        "address": "1108 NW 52'nd st Seattle 98107",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6666124,
+        "lon": -122.3711856
+      },
+      "2026-09-22T18:00:00.000Z|skyline tower, 10900 ne 4th st, bellevue, wa 98004, usa": {
+        "start": "2026-09-22T18:00:00.000Z",
+        "end": "2026-09-22T21:00:00.000Z",
+        "place": "Skyline(Bellevue)",
+        "address": "Skyline Tower, 10900 NE 4th St, Bellevue, WA 98004, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6140633,
+        "lon": -122.1942132
+      },
+      "2026-09-24T18:00:00.000Z|311 terry ave n, seattle, wa 98109, usa": {
+        "start": "2026-09-24T18:00:00.000Z",
+        "end": "2026-09-24T21:00:00.000Z",
+        "place": "South Lake Union",
+        "address": "311 Terry Ave N, Seattle, WA 98109, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6212213,
+        "lon": -122.3374725
+      },
+      "2026-09-25T18:00:00.000Z|820 stewart st, seattle, wa 98101": {
+        "start": "2026-09-25T18:00:00.000Z",
+        "end": "2026-09-25T21:00:00.000Z",
+        "place": "Downtown Seattle",
+        "address": "820 Stewart St, Seattle, WA 98101 ",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6156931,
+        "lon": -122.3348958
+      },
+      "2026-09-26T00:00:00.000Z|hellbent brewing company, 13035 lake city way ne, seattle, wa 98125, usa": {
+        "start": "2026-09-26T00:00:00.000Z",
+        "end": "2026-09-26T03:00:00.000Z",
+        "place": "Hellbent (Lake City)",
+        "address": "Hellbent Brewing Company, 13035 Lake City Way NE, Seattle, WA 98125, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.7238772,
+        "lon": -122.2931111
+      },
+      "2026-09-26T19:00:00.000Z|chuck's hop shop greenwood, 656 nw 85th st, seattle, wa 98117, usa": {
+        "start": "2026-09-26T19:00:00.000Z",
+        "end": "2026-09-27T02:00:00.000Z",
+        "place": "Chucks Hop Shop (Greenwood)",
+        "address": "Chuck's Hop Shop Greenwood, 656 NW 85th St, Seattle, WA 98117, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6908981,
+        "lon": -122.3657352
+      },
+      "2026-09-29T18:00:00.000Z|skyline tower, 10900 ne 4th st, bellevue, wa 98004, usa": {
+        "start": "2026-09-29T18:00:00.000Z",
+        "end": "2026-09-29T21:00:00.000Z",
+        "place": "Skyline(Bellevue)",
+        "address": "Skyline Tower, 10900 NE 4th St, Bellevue, WA 98004, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6140633,
+        "lon": -122.1942132
+      },
+      "2026-10-01T18:00:00.000Z|311 terry ave n, seattle, wa 98109, usa": {
+        "start": "2026-10-01T18:00:00.000Z",
+        "end": "2026-10-01T21:00:00.000Z",
+        "place": "South Lake Union",
+        "address": "311 Terry Ave N, Seattle, WA 98109, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6212213,
+        "lon": -122.3374725
+      },
+      "2026-10-02T18:00:00.000Z|820 stewart st, seattle, wa 98101": {
+        "start": "2026-10-02T18:00:00.000Z",
+        "end": "2026-10-02T21:00:00.000Z",
+        "place": "Downtown Seattle",
+        "address": "820 Stewart St, Seattle, WA 98101 ",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6156931,
+        "lon": -122.3348958
+      },
+      "2026-10-03T20:00:00.000Z|1108 nw 52'nd st seattle 98107": {
+        "start": "2026-10-03T20:00:00.000Z",
+        "end": "2026-10-04T02:30:00.000Z",
+        "place": "Stoup Brewery Ballard",
+        "address": "1108 NW 52'nd st Seattle 98107",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6666124,
+        "lon": -122.3711856
+      },
+      "2026-10-06T18:00:00.000Z|skyline tower, 10900 ne 4th st, bellevue, wa 98004, usa": {
+        "start": "2026-10-06T18:00:00.000Z",
+        "end": "2026-10-06T21:00:00.000Z",
+        "place": "Skyline(Bellevue)",
+        "address": "Skyline Tower, 10900 NE 4th St, Bellevue, WA 98004, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6140633,
+        "lon": -122.1942132
+      },
+      "2026-10-08T18:00:00.000Z|311 terry ave n, seattle, wa 98109, usa": {
+        "start": "2026-10-08T18:00:00.000Z",
+        "end": "2026-10-08T21:00:00.000Z",
+        "place": "South Lake Union",
+        "address": "311 Terry Ave N, Seattle, WA 98109, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6212213,
+        "lon": -122.3374725
+      },
+      "2026-10-09T18:00:00.000Z|820 stewart st, seattle, wa 98101": {
+        "start": "2026-10-09T18:00:00.000Z",
+        "end": "2026-10-09T21:00:00.000Z",
+        "place": "Downtown Seattle",
+        "address": "820 Stewart St, Seattle, WA 98101 ",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6156931,
+        "lon": -122.3348958
+      },
+      "2026-10-10T00:00:00.000Z|hellbent brewing company, 13035 lake city way ne, seattle, wa 98125, usa": {
+        "start": "2026-10-10T00:00:00.000Z",
+        "end": "2026-10-10T03:00:00.000Z",
+        "place": "Hellbent (Lake City)",
+        "address": "Hellbent Brewing Company, 13035 Lake City Way NE, Seattle, WA 98125, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.7238772,
+        "lon": -122.2931111
+      },
+      "2026-10-10T19:00:00.000Z|chuck's hop shop greenwood, 656 nw 85th st, seattle, wa 98117, usa": {
+        "start": "2026-10-10T19:00:00.000Z",
+        "end": "2026-10-11T02:00:00.000Z",
+        "place": "Chucks Hop Shop (Greenwood)",
+        "address": "Chuck's Hop Shop Greenwood, 656 NW 85th St, Seattle, WA 98117, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6908981,
+        "lon": -122.3657352
+      },
+      "2026-10-13T18:00:00.000Z|skyline tower, 10900 ne 4th st, bellevue, wa 98004, usa": {
+        "start": "2026-10-13T18:00:00.000Z",
+        "end": "2026-10-13T21:00:00.000Z",
+        "place": "Skyline(Bellevue)",
+        "address": "Skyline Tower, 10900 NE 4th St, Bellevue, WA 98004, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6140633,
+        "lon": -122.1942132
+      },
+      "2026-10-15T18:00:00.000Z|311 terry ave n, seattle, wa 98109, usa": {
+        "start": "2026-10-15T18:00:00.000Z",
+        "end": "2026-10-15T21:00:00.000Z",
+        "place": "South Lake Union",
+        "address": "311 Terry Ave N, Seattle, WA 98109, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6212213,
+        "lon": -122.3374725
+      },
+      "2026-10-16T18:00:00.000Z|820 stewart st, seattle, wa 98101": {
+        "start": "2026-10-16T18:00:00.000Z",
+        "end": "2026-10-16T21:00:00.000Z",
+        "place": "Downtown Seattle",
+        "address": "820 Stewart St, Seattle, WA 98101 ",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6156931,
+        "lon": -122.3348958
+      },
+      "2026-10-17T20:00:00.000Z|1108 nw 52'nd st seattle 98107": {
+        "start": "2026-10-17T20:00:00.000Z",
+        "end": "2026-10-18T02:30:00.000Z",
+        "place": "Stoup Brewery Ballard",
+        "address": "1108 NW 52'nd st Seattle 98107",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6666124,
+        "lon": -122.3711856
+      },
+      "2026-10-20T18:00:00.000Z|skyline tower, 10900 ne 4th st, bellevue, wa 98004, usa": {
+        "start": "2026-10-20T18:00:00.000Z",
+        "end": "2026-10-20T21:00:00.000Z",
+        "place": "Skyline(Bellevue)",
+        "address": "Skyline Tower, 10900 NE 4th St, Bellevue, WA 98004, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6140633,
+        "lon": -122.1942132
+      },
+      "2026-10-22T18:00:00.000Z|311 terry ave n, seattle, wa 98109, usa": {
+        "start": "2026-10-22T18:00:00.000Z",
+        "end": "2026-10-22T21:00:00.000Z",
+        "place": "South Lake Union",
+        "address": "311 Terry Ave N, Seattle, WA 98109, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6212213,
+        "lon": -122.3374725
+      },
+      "2026-10-23T18:00:00.000Z|820 stewart st, seattle, wa 98101": {
+        "start": "2026-10-23T18:00:00.000Z",
+        "end": "2026-10-23T21:00:00.000Z",
+        "place": "Downtown Seattle",
+        "address": "820 Stewart St, Seattle, WA 98101 ",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6156931,
+        "lon": -122.3348958
+      },
+      "2026-10-24T00:00:00.000Z|hellbent brewing company, 13035 lake city way ne, seattle, wa 98125, usa": {
+        "start": "2026-10-24T00:00:00.000Z",
+        "end": "2026-10-24T03:00:00.000Z",
+        "place": "Hellbent (Lake City)",
+        "address": "Hellbent Brewing Company, 13035 Lake City Way NE, Seattle, WA 98125, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.7238772,
+        "lon": -122.2931111
+      },
+      "2026-10-24T19:00:00.000Z|chuck's hop shop greenwood, 656 nw 85th st, seattle, wa 98117, usa": {
+        "start": "2026-10-24T19:00:00.000Z",
+        "end": "2026-10-25T02:00:00.000Z",
+        "place": "Chucks Hop Shop (Greenwood)",
+        "address": "Chuck's Hop Shop Greenwood, 656 NW 85th St, Seattle, WA 98117, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6908981,
+        "lon": -122.3657352
+      },
+      "2026-10-27T18:00:00.000Z|skyline tower, 10900 ne 4th st, bellevue, wa 98004, usa": {
+        "start": "2026-10-27T18:00:00.000Z",
+        "end": "2026-10-27T21:00:00.000Z",
+        "place": "Skyline(Bellevue)",
+        "address": "Skyline Tower, 10900 NE 4th St, Bellevue, WA 98004, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6140633,
+        "lon": -122.1942132
+      },
+      "2026-10-29T18:00:00.000Z|311 terry ave n, seattle, wa 98109, usa": {
+        "start": "2026-10-29T18:00:00.000Z",
+        "end": "2026-10-29T21:00:00.000Z",
+        "place": "South Lake Union",
+        "address": "311 Terry Ave N, Seattle, WA 98109, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6212213,
+        "lon": -122.3374725
+      },
+      "2026-10-30T18:00:00.000Z|820 stewart st, seattle, wa 98101": {
+        "start": "2026-10-30T18:00:00.000Z",
+        "end": "2026-10-30T21:00:00.000Z",
+        "place": "Downtown Seattle",
+        "address": "820 Stewart St, Seattle, WA 98101 ",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6156931,
+        "lon": -122.3348958
+      },
+      "2026-10-31T20:00:00.000Z|1108 nw 52'nd st seattle 98107": {
+        "start": "2026-10-31T20:00:00.000Z",
+        "end": "2026-11-01T02:30:00.000Z",
+        "place": "Stoup Brewery Ballard",
+        "address": "1108 NW 52'nd st Seattle 98107",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6666124,
+        "lon": -122.3711856
+      },
+      "2026-11-03T19:00:00.000Z|skyline tower, 10900 ne 4th st, bellevue, wa 98004, usa": {
+        "start": "2026-11-03T19:00:00.000Z",
+        "end": "2026-11-03T22:00:00.000Z",
+        "place": "Skyline(Bellevue)",
+        "address": "Skyline Tower, 10900 NE 4th St, Bellevue, WA 98004, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6140633,
+        "lon": -122.1942132
+      },
+      "2026-11-05T19:00:00.000Z|311 terry ave n, seattle, wa 98109, usa": {
+        "start": "2026-11-05T19:00:00.000Z",
+        "end": "2026-11-05T22:00:00.000Z",
+        "place": "South Lake Union",
+        "address": "311 Terry Ave N, Seattle, WA 98109, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6212213,
+        "lon": -122.3374725
+      },
+      "2026-11-06T19:00:00.000Z|820 stewart st, seattle, wa 98101": {
+        "start": "2026-11-06T19:00:00.000Z",
+        "end": "2026-11-06T22:00:00.000Z",
+        "place": "Downtown Seattle",
+        "address": "820 Stewart St, Seattle, WA 98101 ",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6156931,
+        "lon": -122.3348958
+      },
+      "2026-11-07T01:00:00.000Z|hellbent brewing company, 13035 lake city way ne, seattle, wa 98125, usa": {
+        "start": "2026-11-07T01:00:00.000Z",
+        "end": "2026-11-07T04:00:00.000Z",
+        "place": "Hellbent (Lake City)",
+        "address": "Hellbent Brewing Company, 13035 Lake City Way NE, Seattle, WA 98125, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.7238772,
+        "lon": -122.2931111
+      },
+      "2026-11-07T20:00:00.000Z|chuck's hop shop greenwood, 656 nw 85th st, seattle, wa 98117, usa": {
+        "start": "2026-11-07T20:00:00.000Z",
+        "end": "2026-11-08T03:00:00.000Z",
+        "place": "Chucks Hop Shop (Greenwood)",
+        "address": "Chuck's Hop Shop Greenwood, 656 NW 85th St, Seattle, WA 98117, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6908981,
+        "lon": -122.3657352
+      },
+      "2026-11-10T19:00:00.000Z|skyline tower, 10900 ne 4th st, bellevue, wa 98004, usa": {
+        "start": "2026-11-10T19:00:00.000Z",
+        "end": "2026-11-10T22:00:00.000Z",
+        "place": "Skyline(Bellevue)",
+        "address": "Skyline Tower, 10900 NE 4th St, Bellevue, WA 98004, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6140633,
+        "lon": -122.1942132
+      },
+      "2026-11-12T19:00:00.000Z|311 terry ave n, seattle, wa 98109, usa": {
+        "start": "2026-11-12T19:00:00.000Z",
+        "end": "2026-11-12T22:00:00.000Z",
+        "place": "South Lake Union",
+        "address": "311 Terry Ave N, Seattle, WA 98109, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6212213,
+        "lon": -122.3374725
+      },
+      "2026-11-13T19:00:00.000Z|820 stewart st, seattle, wa 98101": {
+        "start": "2026-11-13T19:00:00.000Z",
+        "end": "2026-11-13T22:00:00.000Z",
+        "place": "Downtown Seattle",
+        "address": "820 Stewart St, Seattle, WA 98101 ",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6156931,
+        "lon": -122.3348958
+      },
+      "2026-11-14T21:00:00.000Z|1108 nw 52'nd st seattle 98107": {
+        "start": "2026-11-14T21:00:00.000Z",
+        "end": "2026-11-15T03:30:00.000Z",
+        "place": "Stoup Brewery Ballard",
+        "address": "1108 NW 52'nd st Seattle 98107",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6666124,
+        "lon": -122.3711856
+      },
+      "2026-11-17T19:00:00.000Z|skyline tower, 10900 ne 4th st, bellevue, wa 98004, usa": {
+        "start": "2026-11-17T19:00:00.000Z",
+        "end": "2026-11-17T22:00:00.000Z",
+        "place": "Skyline(Bellevue)",
+        "address": "Skyline Tower, 10900 NE 4th St, Bellevue, WA 98004, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6140633,
+        "lon": -122.1942132
+      },
+      "2026-11-19T19:00:00.000Z|311 terry ave n, seattle, wa 98109, usa": {
+        "start": "2026-11-19T19:00:00.000Z",
+        "end": "2026-11-19T22:00:00.000Z",
+        "place": "South Lake Union",
+        "address": "311 Terry Ave N, Seattle, WA 98109, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6212213,
+        "lon": -122.3374725
+      },
+      "2026-11-20T19:00:00.000Z|820 stewart st, seattle, wa 98101": {
+        "start": "2026-11-20T19:00:00.000Z",
+        "end": "2026-11-20T22:00:00.000Z",
+        "place": "Downtown Seattle",
+        "address": "820 Stewart St, Seattle, WA 98101 ",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6156931,
+        "lon": -122.3348958
+      },
+      "2026-11-21T01:00:00.000Z|hellbent brewing company, 13035 lake city way ne, seattle, wa 98125, usa": {
+        "start": "2026-11-21T01:00:00.000Z",
+        "end": "2026-11-21T04:00:00.000Z",
+        "place": "Hellbent (Lake City)",
+        "address": "Hellbent Brewing Company, 13035 Lake City Way NE, Seattle, WA 98125, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.7238772,
+        "lon": -122.2931111
+      },
+      "2026-11-21T20:00:00.000Z|chuck's hop shop greenwood, 656 nw 85th st, seattle, wa 98117, usa": {
+        "start": "2026-11-21T20:00:00.000Z",
+        "end": "2026-11-22T03:00:00.000Z",
+        "place": "Chucks Hop Shop (Greenwood)",
+        "address": "Chuck's Hop Shop Greenwood, 656 NW 85th St, Seattle, WA 98117, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6908981,
+        "lon": -122.3657352
+      },
+      "2026-11-28T21:00:00.000Z|1108 nw 52'nd st seattle 98107": {
+        "start": "2026-11-28T21:00:00.000Z",
+        "end": "2026-11-29T03:30:00.000Z",
+        "place": "Stoup Brewery Ballard",
+        "address": "1108 NW 52'nd st Seattle 98107",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6666124,
+        "lon": -122.3711856
+      },
+      "2026-12-01T19:00:00.000Z|skyline tower, 10900 ne 4th st, bellevue, wa 98004, usa": {
+        "start": "2026-12-01T19:00:00.000Z",
+        "end": "2026-12-01T22:00:00.000Z",
+        "place": "Skyline(Bellevue)",
+        "address": "Skyline Tower, 10900 NE 4th St, Bellevue, WA 98004, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6140633,
+        "lon": -122.1942132
+      },
+      "2026-12-03T19:00:00.000Z|311 terry ave n, seattle, wa 98109, usa": {
+        "start": "2026-12-03T19:00:00.000Z",
+        "end": "2026-12-03T22:00:00.000Z",
+        "place": "South Lake Union",
+        "address": "311 Terry Ave N, Seattle, WA 98109, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6212213,
+        "lon": -122.3374725
+      },
+      "2026-12-04T19:00:00.000Z|820 stewart st, seattle, wa 98101": {
+        "start": "2026-12-04T19:00:00.000Z",
+        "end": "2026-12-04T22:00:00.000Z",
+        "place": "Downtown Seattle",
+        "address": "820 Stewart St, Seattle, WA 98101 ",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6156931,
+        "lon": -122.3348958
+      },
+      "2026-12-05T01:00:00.000Z|hellbent brewing company, 13035 lake city way ne, seattle, wa 98125, usa": {
+        "start": "2026-12-05T01:00:00.000Z",
+        "end": "2026-12-05T04:00:00.000Z",
+        "place": "Hellbent (Lake City)",
+        "address": "Hellbent Brewing Company, 13035 Lake City Way NE, Seattle, WA 98125, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.7238772,
+        "lon": -122.2931111
+      },
+      "2026-12-05T20:00:00.000Z|chuck's hop shop greenwood, 656 nw 85th st, seattle, wa 98117, usa": {
+        "start": "2026-12-05T20:00:00.000Z",
+        "end": "2026-12-06T03:00:00.000Z",
+        "place": "Chucks Hop Shop (Greenwood)",
+        "address": "Chuck's Hop Shop Greenwood, 656 NW 85th St, Seattle, WA 98117, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6908981,
+        "lon": -122.3657352
+      },
+      "2026-12-08T19:00:00.000Z|skyline tower, 10900 ne 4th st, bellevue, wa 98004, usa": {
+        "start": "2026-12-08T19:00:00.000Z",
+        "end": "2026-12-08T22:00:00.000Z",
+        "place": "Skyline(Bellevue)",
+        "address": "Skyline Tower, 10900 NE 4th St, Bellevue, WA 98004, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6140633,
+        "lon": -122.1942132
+      },
+      "2026-12-10T19:00:00.000Z|311 terry ave n, seattle, wa 98109, usa": {
+        "start": "2026-12-10T19:00:00.000Z",
+        "end": "2026-12-10T22:00:00.000Z",
+        "place": "South Lake Union",
+        "address": "311 Terry Ave N, Seattle, WA 98109, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6212213,
+        "lon": -122.3374725
+      },
+      "2026-12-11T19:00:00.000Z|820 stewart st, seattle, wa 98101": {
+        "start": "2026-12-11T19:00:00.000Z",
+        "end": "2026-12-11T22:00:00.000Z",
+        "place": "Downtown Seattle",
+        "address": "820 Stewart St, Seattle, WA 98101 ",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6156931,
+        "lon": -122.3348958
+      },
+      "2026-12-12T21:00:00.000Z|1108 nw 52'nd st seattle 98107": {
+        "start": "2026-12-12T21:00:00.000Z",
+        "end": "2026-12-13T03:30:00.000Z",
+        "place": "Stoup Brewery Ballard",
+        "address": "1108 NW 52'nd st Seattle 98107",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6666124,
+        "lon": -122.3711856
+      },
+      "2026-12-15T19:00:00.000Z|skyline tower, 10900 ne 4th st, bellevue, wa 98004, usa": {
+        "start": "2026-12-15T19:00:00.000Z",
+        "end": "2026-12-15T22:00:00.000Z",
+        "place": "Skyline(Bellevue)",
+        "address": "Skyline Tower, 10900 NE 4th St, Bellevue, WA 98004, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6140633,
+        "lon": -122.1942132
+      },
+      "2026-12-17T19:00:00.000Z|311 terry ave n, seattle, wa 98109, usa": {
+        "start": "2026-12-17T19:00:00.000Z",
+        "end": "2026-12-17T22:00:00.000Z",
+        "place": "South Lake Union",
+        "address": "311 Terry Ave N, Seattle, WA 98109, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6212213,
+        "lon": -122.3374725
+      },
+      "2026-12-18T19:00:00.000Z|820 stewart st, seattle, wa 98101": {
+        "start": "2026-12-18T19:00:00.000Z",
+        "end": "2026-12-18T22:00:00.000Z",
+        "place": "Downtown Seattle",
+        "address": "820 Stewart St, Seattle, WA 98101 ",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6156931,
+        "lon": -122.3348958
+      },
+      "2026-12-19T01:00:00.000Z|hellbent brewing company, 13035 lake city way ne, seattle, wa 98125, usa": {
+        "start": "2026-12-19T01:00:00.000Z",
+        "end": "2026-12-19T04:00:00.000Z",
+        "place": "Hellbent (Lake City)",
+        "address": "Hellbent Brewing Company, 13035 Lake City Way NE, Seattle, WA 98125, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.7238772,
+        "lon": -122.2931111
+      },
+      "2026-12-19T20:00:00.000Z|chuck's hop shop greenwood, 656 nw 85th st, seattle, wa 98117, usa": {
+        "start": "2026-12-19T20:00:00.000Z",
+        "end": "2026-12-20T03:00:00.000Z",
+        "place": "Chucks Hop Shop (Greenwood)",
+        "address": "Chuck's Hop Shop Greenwood, 656 NW 85th St, Seattle, WA 98117, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6908981,
+        "lon": -122.3657352
+      },
+      "2026-12-29T19:00:00.000Z|skyline tower, 10900 ne 4th st, bellevue, wa 98004, usa": {
+        "start": "2026-12-29T19:00:00.000Z",
+        "end": "2026-12-29T22:00:00.000Z",
+        "place": "Skyline(Bellevue)",
+        "address": "Skyline Tower, 10900 NE 4th St, Bellevue, WA 98004, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6140633,
+        "lon": -122.1942132
+      },
+      "2026-12-31T19:00:00.000Z|311 terry ave n, seattle, wa 98109, usa": {
+        "start": "2026-12-31T19:00:00.000Z",
+        "end": "2026-12-31T22:00:00.000Z",
+        "place": "South Lake Union",
+        "address": "311 Terry Ave N, Seattle, WA 98109, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6212213,
+        "lon": -122.3374725
+      },
+      "2027-01-02T20:00:00.000Z|chuck's hop shop greenwood, 656 nw 85th st, seattle, wa 98117, usa": {
+        "start": "2027-01-02T20:00:00.000Z",
+        "end": "2027-01-03T03:00:00.000Z",
+        "place": "Chucks Hop Shop (Greenwood)",
+        "address": "Chuck's Hop Shop Greenwood, 656 NW 85th St, Seattle, WA 98117, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6908981,
+        "lon": -122.3657352
+      },
+      "2027-01-05T19:00:00.000Z|skyline tower, 10900 ne 4th st, bellevue, wa 98004, usa": {
+        "start": "2027-01-05T19:00:00.000Z",
+        "end": "2027-01-05T22:00:00.000Z",
+        "place": "Skyline(Bellevue)",
+        "address": "Skyline Tower, 10900 NE 4th St, Bellevue, WA 98004, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6140633,
+        "lon": -122.1942132
+      },
+      "2027-01-07T19:00:00.000Z|311 terry ave n, seattle, wa 98109, usa": {
+        "start": "2027-01-07T19:00:00.000Z",
+        "end": "2027-01-07T22:00:00.000Z",
+        "place": "South Lake Union",
+        "address": "311 Terry Ave N, Seattle, WA 98109, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6212213,
+        "lon": -122.3374725
+      },
+      "2027-01-08T19:00:00.000Z|820 stewart st, seattle, wa 98101": {
+        "start": "2027-01-08T19:00:00.000Z",
+        "end": "2027-01-08T22:00:00.000Z",
+        "place": "Downtown Seattle",
+        "address": "820 Stewart St, Seattle, WA 98101 ",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6156931,
+        "lon": -122.3348958
+      },
+      "2027-01-09T21:00:00.000Z|1108 nw 52'nd st seattle 98107": {
+        "start": "2027-01-09T21:00:00.000Z",
+        "end": "2027-01-10T03:30:00.000Z",
+        "place": "Stoup Brewery Ballard",
+        "address": "1108 NW 52'nd st Seattle 98107",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6666124,
+        "lon": -122.3711856
+      },
+      "2027-01-12T19:00:00.000Z|skyline tower, 10900 ne 4th st, bellevue, wa 98004, usa": {
+        "start": "2027-01-12T19:00:00.000Z",
+        "end": "2027-01-12T22:00:00.000Z",
+        "place": "Skyline(Bellevue)",
+        "address": "Skyline Tower, 10900 NE 4th St, Bellevue, WA 98004, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6140633,
+        "lon": -122.1942132
+      },
+      "2027-01-14T19:00:00.000Z|311 terry ave n, seattle, wa 98109, usa": {
+        "start": "2027-01-14T19:00:00.000Z",
+        "end": "2027-01-14T22:00:00.000Z",
+        "place": "South Lake Union",
+        "address": "311 Terry Ave N, Seattle, WA 98109, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6212213,
+        "lon": -122.3374725
+      },
+      "2027-01-15T19:00:00.000Z|820 stewart st, seattle, wa 98101": {
+        "start": "2027-01-15T19:00:00.000Z",
+        "end": "2027-01-15T22:00:00.000Z",
+        "place": "Downtown Seattle",
+        "address": "820 Stewart St, Seattle, WA 98101 ",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6156931,
+        "lon": -122.3348958
+      },
+      "2027-01-16T01:00:00.000Z|hellbent brewing company, 13035 lake city way ne, seattle, wa 98125, usa": {
+        "start": "2027-01-16T01:00:00.000Z",
+        "end": "2027-01-16T04:00:00.000Z",
+        "place": "Hellbent (Lake City)",
+        "address": "Hellbent Brewing Company, 13035 Lake City Way NE, Seattle, WA 98125, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.7238772,
+        "lon": -122.2931111
+      },
+      "2027-01-16T20:00:00.000Z|chuck's hop shop greenwood, 656 nw 85th st, seattle, wa 98117, usa": {
+        "start": "2027-01-16T20:00:00.000Z",
+        "end": "2027-01-17T03:00:00.000Z",
+        "place": "Chucks Hop Shop (Greenwood)",
+        "address": "Chuck's Hop Shop Greenwood, 656 NW 85th St, Seattle, WA 98117, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6908981,
+        "lon": -122.3657352
+      },
+      "2027-01-19T19:00:00.000Z|skyline tower, 10900 ne 4th st, bellevue, wa 98004, usa": {
+        "start": "2027-01-19T19:00:00.000Z",
+        "end": "2027-01-19T22:00:00.000Z",
+        "place": "Skyline(Bellevue)",
+        "address": "Skyline Tower, 10900 NE 4th St, Bellevue, WA 98004, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6140633,
+        "lon": -122.1942132
+      },
+      "2027-01-21T19:00:00.000Z|311 terry ave n, seattle, wa 98109, usa": {
+        "start": "2027-01-21T19:00:00.000Z",
+        "end": "2027-01-21T22:00:00.000Z",
+        "place": "South Lake Union",
+        "address": "311 Terry Ave N, Seattle, WA 98109, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6212213,
+        "lon": -122.3374725
+      },
+      "2027-01-22T19:00:00.000Z|820 stewart st, seattle, wa 98101": {
+        "start": "2027-01-22T19:00:00.000Z",
+        "end": "2027-01-22T22:00:00.000Z",
+        "place": "Downtown Seattle",
+        "address": "820 Stewart St, Seattle, WA 98101 ",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6156931,
+        "lon": -122.3348958
+      },
+      "2027-01-23T21:00:00.000Z|1108 nw 52'nd st seattle 98107": {
+        "start": "2027-01-23T21:00:00.000Z",
+        "end": "2027-01-24T03:30:00.000Z",
+        "place": "Stoup Brewery Ballard",
+        "address": "1108 NW 52'nd st Seattle 98107",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6666124,
+        "lon": -122.3711856
+      },
+      "2027-01-26T19:00:00.000Z|skyline tower, 10900 ne 4th st, bellevue, wa 98004, usa": {
+        "start": "2027-01-26T19:00:00.000Z",
+        "end": "2027-01-26T22:00:00.000Z",
+        "place": "Skyline(Bellevue)",
+        "address": "Skyline Tower, 10900 NE 4th St, Bellevue, WA 98004, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6140633,
+        "lon": -122.1942132
+      },
+      "2027-01-28T19:00:00.000Z|311 terry ave n, seattle, wa 98109, usa": {
+        "start": "2027-01-28T19:00:00.000Z",
+        "end": "2027-01-28T22:00:00.000Z",
+        "place": "South Lake Union",
+        "address": "311 Terry Ave N, Seattle, WA 98109, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6212213,
+        "lon": -122.3374725
+      },
+      "2027-01-29T19:00:00.000Z|820 stewart st, seattle, wa 98101": {
+        "start": "2027-01-29T19:00:00.000Z",
+        "end": "2027-01-29T22:00:00.000Z",
+        "place": "Downtown Seattle",
+        "address": "820 Stewart St, Seattle, WA 98101 ",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6156931,
+        "lon": -122.3348958
+      },
+      "2027-01-30T01:00:00.000Z|hellbent brewing company, 13035 lake city way ne, seattle, wa 98125, usa": {
+        "start": "2027-01-30T01:00:00.000Z",
+        "end": "2027-01-30T04:00:00.000Z",
+        "place": "Hellbent (Lake City)",
+        "address": "Hellbent Brewing Company, 13035 Lake City Way NE, Seattle, WA 98125, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.7238772,
+        "lon": -122.2931111
+      },
+      "2027-01-30T20:00:00.000Z|chuck's hop shop greenwood, 656 nw 85th st, seattle, wa 98117, usa": {
+        "start": "2027-01-30T20:00:00.000Z",
+        "end": "2027-01-31T03:00:00.000Z",
+        "place": "Chucks Hop Shop (Greenwood)",
+        "address": "Chuck's Hop Shop Greenwood, 656 NW 85th St, Seattle, WA 98117, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6908981,
+        "lon": -122.3657352
+      },
+      "2027-02-02T19:00:00.000Z|skyline tower, 10900 ne 4th st, bellevue, wa 98004, usa": {
+        "start": "2027-02-02T19:00:00.000Z",
+        "end": "2027-02-02T22:00:00.000Z",
+        "place": "Skyline(Bellevue)",
+        "address": "Skyline Tower, 10900 NE 4th St, Bellevue, WA 98004, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6140633,
+        "lon": -122.1942132
+      },
+      "2027-02-04T19:00:00.000Z|311 terry ave n, seattle, wa 98109, usa": {
+        "start": "2027-02-04T19:00:00.000Z",
+        "end": "2027-02-04T22:00:00.000Z",
+        "place": "South Lake Union",
+        "address": "311 Terry Ave N, Seattle, WA 98109, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6212213,
+        "lon": -122.3374725
+      },
+      "2027-02-05T19:00:00.000Z|820 stewart st, seattle, wa 98101": {
+        "start": "2027-02-05T19:00:00.000Z",
+        "end": "2027-02-05T22:00:00.000Z",
+        "place": "Downtown Seattle",
+        "address": "820 Stewart St, Seattle, WA 98101 ",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6156931,
+        "lon": -122.3348958
+      },
+      "2027-02-06T21:00:00.000Z|1108 nw 52'nd st seattle 98107": {
+        "start": "2027-02-06T21:00:00.000Z",
+        "end": "2027-02-07T03:30:00.000Z",
+        "place": "Stoup Brewery Ballard",
+        "address": "1108 NW 52'nd st Seattle 98107",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6666124,
+        "lon": -122.3711856
+      },
+      "2027-02-09T19:00:00.000Z|skyline tower, 10900 ne 4th st, bellevue, wa 98004, usa": {
+        "start": "2027-02-09T19:00:00.000Z",
+        "end": "2027-02-09T22:00:00.000Z",
+        "place": "Skyline(Bellevue)",
+        "address": "Skyline Tower, 10900 NE 4th St, Bellevue, WA 98004, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6140633,
+        "lon": -122.1942132
+      },
+      "2027-02-11T19:00:00.000Z|311 terry ave n, seattle, wa 98109, usa": {
+        "start": "2027-02-11T19:00:00.000Z",
+        "end": "2027-02-11T22:00:00.000Z",
+        "place": "South Lake Union",
+        "address": "311 Terry Ave N, Seattle, WA 98109, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6212213,
+        "lon": -122.3374725
+      },
+      "2027-02-12T19:00:00.000Z|820 stewart st, seattle, wa 98101": {
+        "start": "2027-02-12T19:00:00.000Z",
+        "end": "2027-02-12T22:00:00.000Z",
+        "place": "Downtown Seattle",
+        "address": "820 Stewart St, Seattle, WA 98101 ",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6156931,
+        "lon": -122.3348958
+      },
+      "2027-02-13T01:00:00.000Z|hellbent brewing company, 13035 lake city way ne, seattle, wa 98125, usa": {
+        "start": "2027-02-13T01:00:00.000Z",
+        "end": "2027-02-13T04:00:00.000Z",
+        "place": "Hellbent (Lake City)",
+        "address": "Hellbent Brewing Company, 13035 Lake City Way NE, Seattle, WA 98125, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.7238772,
+        "lon": -122.2931111
+      },
+      "2027-02-13T20:00:00.000Z|chuck's hop shop greenwood, 656 nw 85th st, seattle, wa 98117, usa": {
+        "start": "2027-02-13T20:00:00.000Z",
+        "end": "2027-02-14T03:00:00.000Z",
+        "place": "Chucks Hop Shop (Greenwood)",
+        "address": "Chuck's Hop Shop Greenwood, 656 NW 85th St, Seattle, WA 98117, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6908981,
+        "lon": -122.3657352
+      },
+      "2027-02-16T19:00:00.000Z|skyline tower, 10900 ne 4th st, bellevue, wa 98004, usa": {
+        "start": "2027-02-16T19:00:00.000Z",
+        "end": "2027-02-16T22:00:00.000Z",
+        "place": "Skyline(Bellevue)",
+        "address": "Skyline Tower, 10900 NE 4th St, Bellevue, WA 98004, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6140633,
+        "lon": -122.1942132
+      },
+      "2027-02-18T19:00:00.000Z|311 terry ave n, seattle, wa 98109, usa": {
+        "start": "2027-02-18T19:00:00.000Z",
+        "end": "2027-02-18T22:00:00.000Z",
+        "place": "South Lake Union",
+        "address": "311 Terry Ave N, Seattle, WA 98109, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6212213,
+        "lon": -122.3374725
+      },
+      "2027-02-19T19:00:00.000Z|820 stewart st, seattle, wa 98101": {
+        "start": "2027-02-19T19:00:00.000Z",
+        "end": "2027-02-19T22:00:00.000Z",
+        "place": "Downtown Seattle",
+        "address": "820 Stewart St, Seattle, WA 98101 ",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6156931,
+        "lon": -122.3348958
+      },
+      "2027-02-20T21:00:00.000Z|1108 nw 52'nd st seattle 98107": {
+        "start": "2027-02-20T21:00:00.000Z",
+        "end": "2027-02-21T03:30:00.000Z",
+        "place": "Stoup Brewery Ballard",
+        "address": "1108 NW 52'nd st Seattle 98107",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6666124,
+        "lon": -122.3711856
+      },
+      "2027-02-23T19:00:00.000Z|skyline tower, 10900 ne 4th st, bellevue, wa 98004, usa": {
+        "start": "2027-02-23T19:00:00.000Z",
+        "end": "2027-02-23T22:00:00.000Z",
+        "place": "Skyline(Bellevue)",
+        "address": "Skyline Tower, 10900 NE 4th St, Bellevue, WA 98004, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6140633,
+        "lon": -122.1942132
+      },
+      "2027-02-25T19:00:00.000Z|311 terry ave n, seattle, wa 98109, usa": {
+        "start": "2027-02-25T19:00:00.000Z",
+        "end": "2027-02-25T22:00:00.000Z",
+        "place": "South Lake Union",
+        "address": "311 Terry Ave N, Seattle, WA 98109, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6212213,
+        "lon": -122.3374725
+      },
+      "2027-02-26T19:00:00.000Z|820 stewart st, seattle, wa 98101": {
+        "start": "2027-02-26T19:00:00.000Z",
+        "end": "2027-02-26T22:00:00.000Z",
+        "place": "Downtown Seattle",
+        "address": "820 Stewart St, Seattle, WA 98101 ",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6156931,
+        "lon": -122.3348958
+      },
+      "2027-02-27T01:00:00.000Z|hellbent brewing company, 13035 lake city way ne, seattle, wa 98125, usa": {
+        "start": "2027-02-27T01:00:00.000Z",
+        "end": "2027-02-27T04:00:00.000Z",
+        "place": "Hellbent (Lake City)",
+        "address": "Hellbent Brewing Company, 13035 Lake City Way NE, Seattle, WA 98125, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.7238772,
+        "lon": -122.2931111
+      },
+      "2027-02-27T20:00:00.000Z|chuck's hop shop greenwood, 656 nw 85th st, seattle, wa 98117, usa": {
+        "start": "2027-02-27T20:00:00.000Z",
+        "end": "2027-02-28T03:00:00.000Z",
+        "place": "Chucks Hop Shop (Greenwood)",
+        "address": "Chuck's Hop Shop Greenwood, 656 NW 85th St, Seattle, WA 98117, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6908981,
+        "lon": -122.3657352
+      },
+      "2027-03-02T19:00:00.000Z|skyline tower, 10900 ne 4th st, bellevue, wa 98004, usa": {
+        "start": "2027-03-02T19:00:00.000Z",
+        "end": "2027-03-02T22:00:00.000Z",
+        "place": "Skyline(Bellevue)",
+        "address": "Skyline Tower, 10900 NE 4th St, Bellevue, WA 98004, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6140633,
+        "lon": -122.1942132
+      },
+      "2027-03-04T19:00:00.000Z|311 terry ave n, seattle, wa 98109, usa": {
+        "start": "2027-03-04T19:00:00.000Z",
+        "end": "2027-03-04T22:00:00.000Z",
+        "place": "South Lake Union",
+        "address": "311 Terry Ave N, Seattle, WA 98109, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6212213,
+        "lon": -122.3374725
+      },
+      "2027-03-05T19:00:00.000Z|820 stewart st, seattle, wa 98101": {
+        "start": "2027-03-05T19:00:00.000Z",
+        "end": "2027-03-05T22:00:00.000Z",
+        "place": "Downtown Seattle",
+        "address": "820 Stewart St, Seattle, WA 98101 ",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6156931,
+        "lon": -122.3348958
+      },
+      "2027-03-06T21:00:00.000Z|1108 nw 52'nd st seattle 98107": {
+        "start": "2027-03-06T21:00:00.000Z",
+        "end": "2027-03-07T03:30:00.000Z",
+        "place": "Stoup Brewery Ballard",
+        "address": "1108 NW 52'nd st Seattle 98107",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6666124,
+        "lon": -122.3711856
+      },
+      "2027-03-09T19:00:00.000Z|skyline tower, 10900 ne 4th st, bellevue, wa 98004, usa": {
+        "start": "2027-03-09T19:00:00.000Z",
+        "end": "2027-03-09T22:00:00.000Z",
+        "place": "Skyline(Bellevue)",
+        "address": "Skyline Tower, 10900 NE 4th St, Bellevue, WA 98004, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6140633,
+        "lon": -122.1942132
+      },
+      "2027-03-11T19:00:00.000Z|311 terry ave n, seattle, wa 98109, usa": {
+        "start": "2027-03-11T19:00:00.000Z",
+        "end": "2027-03-11T22:00:00.000Z",
+        "place": "South Lake Union",
+        "address": "311 Terry Ave N, Seattle, WA 98109, USA",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6212213,
+        "lon": -122.3374725
+      },
+      "2027-03-12T19:00:00.000Z|820 stewart st, seattle, wa 98101": {
+        "start": "2027-03-12T19:00:00.000Z",
+        "end": "2027-03-12T22:00:00.000Z",
+        "place": "Downtown Seattle",
+        "address": "820 Stewart St, Seattle, WA 98101 ",
+        "source": "Google Calendar",
+        "sourceUrl": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "lat": 47.6156931,
+        "lon": -122.3348958
+      }
+    },
+    "name": "Tat's Truck",
+    "website": "https://www.tatsdeli.com/tats-truck",
+    "cuisines": [],
+    "description": "",
+    "vegan": false,
+    "glutenFree": false,
+    "phone": "206-373-1657",
+    "email": "info@tatsdeli.com",
+    "orderUrl": "",
+    "socials": {
+      "facebook": "https://www.facebook.com/tatsdeli/",
+      "twitter": "https://twitter.com/tatsdeli",
+      "yelp": "https://yelp.com/biz/tats-delicatessen-seattle",
+      "instagram": "https://www.instagram.com/tatsdeli?hl=en",
+      "foursquare": "",
+      "nextdoor": ""
+    },
+    "submittedBy": "search",
+    "updatedAt": "2026-12-12T19:27:06.419Z",
+    "menu": [
+      {
+        "item": "Egg & Cheese",
+        "price": "$9.00",
+        "section": "",
+        "vegan": false,
+        "glutenFree": false
+      },
+      {
+        "item": "Pepper, Egg & Cheese",
+        "price": "$9.50",
+        "section": "",
+        "vegan": false,
+        "glutenFree": false
+      },
+      {
+        "item": "Ham, Egg & Cheese",
+        "price": "$11.00",
+        "section": "",
+        "vegan": false,
+        "glutenFree": false
+      },
+      {
+        "item": "Bacon, Egg & Cheese",
+        "price": "$11.00",
+        "section": "",
+        "vegan": false,
+        "glutenFree": false
+      },
+      {
+        "item": "Sausage, Egg & Cheese",
+        "price": "$11.00",
+        "section": "",
+        "vegan": false,
+        "glutenFree": false
+      },
+      {
+        "item": "Steak, Egg & Cheese",
+        "price": "$11.00",
+        "section": "",
+        "vegan": false,
+        "glutenFree": false
+      },
+      {
+        "item": "Home Fries (mildly  spicy ) w/Bkfst",
+        "price": "$3.25",
+        "section": "",
+        "vegan": false,
+        "glutenFree": false
+      },
+      {
+        "item": "without Bkfst",
+        "price": "$4.00",
+        "section": "",
+        "vegan": false,
+        "glutenFree": false
+      },
+      {
+        "item": "Capicola-Pep-Egg & Cheese",
+        "price": "$11.00",
+        "section": "",
+        "vegan": false,
+        "glutenFree": false
+      }
+    ],
+    "calendarIds": [
+      "2v113sqaad63bp65qs6j98gc4k@group.calendar.google.com"
+    ],
+    "scheduleImage": "",
+    "sources": [
+      {
+        "src": "Truck website",
+        "field": "profile, contact",
+        "url": "https://www.tatsdeli.com/tats-truck",
+        "when": "2026-12-12T19:27:06.262Z"
+      },
+      {
+        "src": "Menu page",
+        "field": "menu",
+        "url": "https://www.tatsdeli.com/menu",
+        "when": "2026-12-12T19:27:06.418Z"
+      },
+      {
+        "src": "Google Calendar",
+        "field": "157 stops",
+        "url": "https://calendar.google.com/calendar/ical/2v113sqaad63bp65qs6j98gc4k%40group.calendar.google.com/public/basic.ics",
+        "when": "2026-12-12T19:27:07.103Z"
+      },
+      {
+        "src": "Tavily search",
+        "field": "review and social links",
+        "url": "https://www.google.com/search?q=Tat's%20Truck%20food%20truck",
+        "when": "2026-12-12T19:27:07.724Z"
+      }
+    ]
+  }
+}
