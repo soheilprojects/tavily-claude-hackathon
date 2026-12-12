@@ -702,7 +702,7 @@ async function loadTrucks() {
 async function loadStatus() {
   const s = await fetch("/api/status").then((r) => r.json()).catch(() => null);
   if (!s) return;
-  $("#api-status").textContent = `Tavily ${s.tavily ? "on" : "off"} · Claude ${s.claude ? "on" : "off (add ANTHROPIC_API_KEY)"}`;
+  $("#api-status").textContent = s.static ? "Snapshot · schedules as of the last build" : `Tavily ${s.tavily ? "on" : "off"} · Claude ${s.claude ? "on" : "off (add ANTHROPIC_API_KEY)"}`;
 }
 
 $("#use-location").onclick = () => {
