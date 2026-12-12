@@ -9,6 +9,10 @@ test('schema creates all vendor tables and is re-runnable', () => {
     .all()
     .map((r) => r.name);
   assert.deepEqual(tables, [
+    'consumer_follows',
+    'consumer_places',
+    'consumer_updates',
+    'consumers',
     'locations',
     'merchant_recurring_schedules',
     'merchant_schedules',

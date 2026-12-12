@@ -135,10 +135,10 @@ export function expandRecurring(db, { from = new Date(), weeks = 2, merchantId }
  * - at: an instant ("open now"), OR from/to: a window ("today", "this week")
  * - lat/lng/radiusMiles: only stops within the radius; results sorted by distance
  * - tagSlugs: merchant must have ALL these tags
- * - merchantId: one merchant's schedule
+ * - merchantId: one merchant's schedule; merchantIds: any of these merchants
  * Cancelled stops and closed/inactive merchants are excluded.
  */
-export function findOpen(db, { at, from, to, lat, lng, radiusMiles, tagSlugs = [], merchantId } = {}) {
+export function findOpen(db, { at, from, to, lat, lng, radiusMiles, tagSlugs = [], merchantId, merchantIds } = {}) {
   const where = ["s.status != 'cancelled'", "m.status NOT IN ('closed', 'inactive')"];
   const params = [];
   if (at !== undefined) {
@@ -155,6 +155,11 @@ export function findOpen(db, { at, from, to, lat, lng, radiusMiles, tagSlugs = [
     params.push(box.minLat, box.maxLat, box.minLng, box.maxLng);
   }
   if (merchantId) { where.push('m.id = ?'); params.push(merchantId); }
+  if (merchantIds) {
+    if (!merchantIds.length) return [];
+    where.push(`m.id IN (${merchantIds.map(() => '?').join(', ')})`);
+    params.push(...merchantIds);
+  }
   if (tagSlugs.length) {
     where.push(
       `(SELECT COUNT(DISTINCT t.slug) FROM merchant_tags mt JOIN tags t ON t.id = mt.tag_id

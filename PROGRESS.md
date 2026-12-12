@@ -11,10 +11,13 @@
 - `.gitignore`: ignores `.env*` except the example
 
 - Idea: food-truck tracker. Vendor data layer (JS + SQLite via `node:sqlite`) in `src/db/`, with tests and seed data; see README "Data layer".
+- Consumer model: consumers, saved places with radius, follows, and an update feed of followed trucks stopping nearby (`src/db/consumers.js`, `src/db/updates.js`).
 
 ## Next
 - Tavily ingestion: crawl `listCrawlable()` sources, extract stops, write `merchant_schedules` with `source_id` + confidence.
-- Consumer model (users, follows, notification radius).
+- Run `refreshUpdates()` after `expandRecurring()` / ingestion (cron or job).
+- Push delivery of updates (email/SMS/web push); today the feed is pull-only.
+- MCP server so agents can follow merchants and pull updates (v2).
 - UI.
 
 ## Open questions
