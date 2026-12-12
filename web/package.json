@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node server.js",
     "seed": "node scripts/seed.js",
+    "test": "node --test",
     "build:static": "node scripts/build-static.js",
     "warm:routes": "node scripts/warm-routes.js"
   },

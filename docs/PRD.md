@@ -57,11 +57,12 @@ Planned in the doc: merchants, merchant_schedules, merchant_sources; menus in v2
 - ⬜ Menu item images (only where available; not collected yet)
 - ⬜ Accounts/login (profile and follows are stored per anonymous client id)
 
-### Phase 4: Notifications and mobile ⬜
-- 🟡 "Trucks near you" list shows followed trucks within the radius, in-page only
-- ⬜ Push notifications when a followed truck's route brings it within the radius (needs a phone app or web push; the UI states push and Live Activity need the phone app)
+### Phase 4: Notifications and mobile 🟡
+- ✅ "Trucks near you" list shows followed trucks within the radius on the Following page
+- ✅ Today's alerts: `POST /api/alerts` (`web/lib/notify.js`) matches today's stops (Seattle time) of followed trucks against Home, Work and current location. Shown in a top-bar bell with an inbox, an in-page toast, and a browser notification (Notification API) once per stop. The client checks on load, after follow/profile/radius changes, and every 5 min
+- ⬜ Push notifications with the site closed (web push via service worker, or the phone app)
 - ⬜ iOS Live Activity
-- ⬜ Background job that matches stops to followers
+- 🟡 Matching stops to followers: done per request on the server; no background job yet (needs push to be useful)
 
 ### Phase 5: Vendor features 🟡
 - ✅ Intake form: submit a truck website, live ingest log, truck added to the map
